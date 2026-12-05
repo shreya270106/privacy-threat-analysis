@@ -1,0 +1,121 @@
+{
+  "feature_representation": "shared deterministic semantic action vocabulary; train-only vocabulary for other categoricals",
+  "unknown_categories": [
+    {
+      "condition": "corrected_cross_L0_to_L1",
+      "seed": 42,
+      "unknown_categories": {
+        "action": 0,
+        "result": 0
+      },
+      "representation": "shared_semantic_action_vocabulary"
+    },
+    {
+      "condition": "corrected_cross_L0_to_L2",
+      "seed": 42,
+      "unknown_categories": {
+        "action": 0,
+        "result": 0
+      },
+      "representation": "shared_semantic_action_vocabulary"
+    },
+    {
+      "condition": "corrected_cross_L0_to_L3",
+      "seed": 42,
+      "unknown_categories": {
+        "action": 0,
+        "result": 0
+      },
+      "representation": "shared_semantic_action_vocabulary"
+    },
+    {
+      "condition": "corrected_cross_L0_to_L1",
+      "seed": 123,
+      "unknown_categories": {
+        "action": 0,
+        "result": 0
+      },
+      "representation": "shared_semantic_action_vocabulary"
+    },
+    {
+      "condition": "corrected_cross_L0_to_L2",
+      "seed": 123,
+      "unknown_categories": {
+        "action": 0,
+        "result": 0
+      },
+      "representation": "shared_semantic_action_vocabulary"
+    },
+    {
+      "condition": "corrected_cross_L0_to_L3",
+      "seed": 123,
+      "unknown_categories": {
+        "action": 0,
+        "result": 0
+      },
+      "representation": "shared_semantic_action_vocabulary"
+    },
+    {
+      "condition": "corrected_cross_L0_to_L1",
+      "seed": 2026,
+      "unknown_categories": {
+        "action": 0,
+        "result": 0
+      },
+      "representation": "shared_semantic_action_vocabulary"
+    },
+    {
+      "condition": "corrected_cross_L0_to_L2",
+      "seed": 2026,
+      "unknown_categories": {
+        "action": 0,
+        "result": 0
+      },
+      "representation": "shared_semantic_action_vocabulary"
+    },
+    {
+      "condition": "corrected_cross_L0_to_L3",
+      "seed": 2026,
+      "unknown_categories": {
+        "action": 0,
+        "result": 0
+      },
+      "representation": "shared_semantic_action_vocabulary"
+    }
+  ],
+  "episode_separation": [
+    {
+      "seed": 42,
+      "train_records": 79904,
+      "test_records": 20096,
+      "train_episodes": 73689,
+      "test_episodes": 18423,
+      "overlap": 0
+    },
+    {
+      "seed": 123,
+      "train_records": 79903,
+      "test_records": 20097,
+      "train_episodes": 73689,
+      "test_episodes": 18423,
+      "overlap": 0
+    },
+    {
+      "seed": 2026,
+      "train_records": 80083,
+      "test_records": 19917,
+      "train_episodes": 73689,
+      "test_episodes": 18423,
+      "overlap": 0
+    }
+  ],
+  "excluded_features": [
+    "actor_id",
+    "destination_ip",
+    "episode_id",
+    "event_id",
+    "label",
+    "scenario",
+    "source_ip"
+  ]
+}

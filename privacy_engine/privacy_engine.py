@@ -1,13 +1,48 @@
 import copy
 import json
+import re
 
 from .transformations import PrivacyTransformer
 
 
 class PrivacyEngine:
 
-    def __init__(self):
-        self.transformer = PrivacyTransformer()
+    def __init__(self, secret_key=None):
+        self.transformer = PrivacyTransformer(secret_key=secret_key)
+
+    @staticmethod
+    def sanitize_record(record):
+        """Remove secrets and direct identifiers recursively from analytical copies."""
+        sensitive = re.compile(r"(raw|password|passwd|secret|token|credential|authorization|cookie|api[_-]?key|private[_-]?key)", re.I)
+        def clean(value, key=""):
+            if sensitive.search(key):
+                return "[REDACTED]"
+            if isinstance(value, dict):
+                return {k: clean(v, str(k)) for k, v in value.items() if not sensitive.search(str(k))}
+            if isinstance(value, list):
+                return [clean(v, key) for v in value]
+            return value
+        return clean(copy.deepcopy(record))
+
+    def generalize_resource_details(self, details, level):
+        """Generalize metadata while preserving fields useful to detection."""
+        if not isinstance(details, dict):
+            return {}
+        result = {}
+        suppressed_l3 = {"scenario_id", "episode_id", "message", "destination_port", "user_agent", "tty", "process_id"}
+        for key, value in details.items():
+            key_text = str(key).lower()
+            if level >= 3 and (key_text in suppressed_l3 or "token" in key_text or "password" in key_text or "secret" in key_text):
+                continue
+            if key_text == "destination_ip":
+                if level >= 3:
+                    value = self.transformer.generalize_ip(value)
+                elif level == 2:
+                    value = self.transformer.mask_ip(value)
+            if isinstance(value, dict):
+                value = self.generalize_resource_details(value, level)
+            result[key] = value
+        return result
 
     # =========================================================
     # L0 — RAW
@@ -96,6 +131,10 @@ class PrivacyEngine:
                 )
             )
 
+            record["resource_details"] = self.generalize_resource_details(
+                record.get("resource_details", {}), level=2
+            )
+
             transformed.append(record)
 
         return transformed
@@ -156,6 +195,10 @@ class PrivacyEngine:
                 self.transformer.categorize_attack(
                     record["attack_type"]
                 )
+            )
+
+            record["resource_details"] = self.generalize_resource_details(
+                record.get("resource_details", {}), level=3
             )
 
             transformed.append(record)

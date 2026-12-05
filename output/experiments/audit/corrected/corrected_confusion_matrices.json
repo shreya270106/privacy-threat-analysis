@@ -1,0 +1,146 @@
+{
+  "corrected_cross_L0_to_L1_seed_42": {
+    "matrix": [
+      [
+        1674,
+        248
+      ],
+      [
+        46,
+        18128
+      ]
+    ],
+    "classes": [
+      "attack",
+      "normal"
+    ]
+  },
+  "corrected_cross_L0_to_L2_seed_42": {
+    "matrix": [
+      [
+        1664,
+        258
+      ],
+      [
+        218,
+        17956
+      ]
+    ],
+    "classes": [
+      "attack",
+      "normal"
+    ]
+  },
+  "corrected_cross_L0_to_L3_seed_42": {
+    "matrix": [
+      [
+        1664,
+        258
+      ],
+      [
+        218,
+        17956
+      ]
+    ],
+    "classes": [
+      "attack",
+      "normal"
+    ]
+  },
+  "corrected_cross_L0_to_L1_seed_123": {
+    "matrix": [
+      [
+        1639,
+        287
+      ],
+      [
+        37,
+        18134
+      ]
+    ],
+    "classes": [
+      "attack",
+      "normal"
+    ]
+  },
+  "corrected_cross_L0_to_L2_seed_123": {
+    "matrix": [
+      [
+        1637,
+        289
+      ],
+      [
+        185,
+        17986
+      ]
+    ],
+    "classes": [
+      "attack",
+      "normal"
+    ]
+  },
+  "corrected_cross_L0_to_L3_seed_123": {
+    "matrix": [
+      [
+        1638,
+        288
+      ],
+      [
+        186,
+        17985
+      ]
+    ],
+    "classes": [
+      "attack",
+      "normal"
+    ]
+  },
+  "corrected_cross_L0_to_L1_seed_2026": {
+    "matrix": [
+      [
+        1470,
+        255
+      ],
+      [
+        30,
+        18162
+      ]
+    ],
+    "classes": [
+      "attack",
+      "normal"
+    ]
+  },
+  "corrected_cross_L0_to_L2_seed_2026": {
+    "matrix": [
+      [
+        1460,
+        265
+      ],
+      [
+        168,
+        18024
+      ]
+    ],
+    "classes": [
+      "attack",
+      "normal"
+    ]
+  },
+  "corrected_cross_L0_to_L3_seed_2026": {
+    "matrix": [
+      [
+        1460,
+        265
+      ],
+      [
+        168,
+        18024
+      ]
+    ],
+    "classes": [
+      "attack",
+      "normal"
+    ]
+  }
+}

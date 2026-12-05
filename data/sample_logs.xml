@@ -1,0 +1,30 @@
+﻿<logs>
+    <log>
+        <event_id>XML001</event_id>
+        <source_type>AUTH</source_type>
+        <timestamp>2026-11-04T10:30:00Z</timestamp>
+        <actor>alice</actor>
+        <source_ip>192.168.1.10</source_ip>
+        <action>LOGIN</action>
+        <resource_details>
+            <method>password</method>
+        </resource_details>
+        <result>SUCCESS</result>
+        <is_attack>false</is_attack>
+        <attack_type>NONE</attack_type>
+    </log>
+    <log>
+        <event_id>XML002</event_id>
+        <source_type>WEB_ACCESS</source_type>
+        <timestamp>2026-11-04T10:35:00Z</timestamp>
+        <actor>bob</actor>
+        <source_ip>203.0.113.45</source_ip>
+        <action>GET /admin</action>
+        <resource_details>
+            <path>/admin</path>
+        </resource_details>
+        <result>DENIED</result>
+        <is_attack>true</is_attack>
+        <attack_type>WEB_RECON</attack_type>
+    </log>
+</logs>

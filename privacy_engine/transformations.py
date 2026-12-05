@@ -1,13 +1,21 @@
 import re
+import hashlib
+import hmac
+import os
 from datetime import datetime
 
 
 class PrivacyTransformer:
 
-    def __init__(self):
+    def __init__(self, secret_key: bytes | str | None = None):
         # Consistent mappings across the entire dataset
         self.actor_map = {}
         self.ip_map = {}
+        self.secret_key = (secret_key.encode("utf-8") if isinstance(secret_key, str) else secret_key) or os.urandom(32)
+
+    def _pseudonym(self, namespace, value):
+        digest = hmac.new(self.secret_key, f"{namespace}:{value}".encode(), hashlib.sha256).hexdigest()[:16]
+        return f"{namespace.upper()}_{digest}"
 
     # =========================================================
     # L1 — PSEUDONYMIZATION
@@ -20,8 +28,7 @@ class PrivacyTransformer:
             return "N/A"
 
         if actor not in self.actor_map:
-            number = len(self.actor_map) + 1
-            self.actor_map[actor] = f"USER_{number:03d}"
+            self.actor_map[actor] = self._pseudonym("user", actor)
 
         return self.actor_map[actor]
 
@@ -32,8 +39,7 @@ class PrivacyTransformer:
             return "UNKNOWN_IP"
 
         if ip not in self.ip_map:
-            number = len(self.ip_map) + 1
-            self.ip_map[ip] = f"IP_{number:03d}"
+            self.ip_map[ip] = self._pseudonym("ip", ip)
 
         return self.ip_map[ip]
 

@@ -1,0 +1,3 @@
+﻿event_id,source_type,timestamp,actor,source_ip,action,resource_details,result,is_attack,attack_type
+CSV001,AUTH,2026-11-04T10:30:00Z,alice,192.168.1.10,LOGIN,"{""method"":""password""}",SUCCESS,false,NONE
+CSV002,WEB_ACCESS,2026-11-04T10:35:00Z,bob,203.0.113.45,GET /admin,{},DENIED,true,WEB_RECON
