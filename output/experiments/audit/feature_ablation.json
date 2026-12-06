@@ -1,0 +1,138 @@
+[
+  {
+    "condition": "with_identity_fields",
+    "seed": 42,
+    "model": "XGBoost",
+    "records": 20096,
+    "accuracy": 0.9942277070063694,
+    "precision": 0.994264316409719,
+    "recall": 0.9942277070063694,
+    "f1": 0.9941470834852849,
+    "false_positive_rate": 0.060353798126951096,
+    "roc_auc": 0.9972568186109831,
+    "pr_auc": 0.9996799231926415,
+    "classes": [
+      "attack",
+      "normal"
+    ],
+    "split": "explicit episode-aware train/test frames",
+    "excluded_features": [
+      "episode_id",
+      "event_id",
+      "label",
+      "scenario"
+    ]
+  },
+  {
+    "condition": "without_destination_port",
+    "seed": 42,
+    "model": "XGBoost",
+    "records": 20096,
+    "accuracy": 0.9899980095541401,
+    "precision": 0.9900281528886636,
+    "recall": 0.9899980095541401,
+    "f1": 0.989780854622485,
+    "false_positive_rate": 0.09833506763787721,
+    "roc_auc": 0.996765313038821,
+    "pr_auc": 0.9996229835790977,
+    "classes": [
+      "attack",
+      "normal"
+    ],
+    "split": "explicit episode-aware train/test frames",
+    "excluded_features": [
+      "actor_id",
+      "destination_ip",
+      "destination_port",
+      "episode_id",
+      "event_id",
+      "label",
+      "scenario",
+      "source_ip"
+    ]
+  },
+  {
+    "condition": "without_bytes_out",
+    "seed": 42,
+    "model": "XGBoost",
+    "records": 20096,
+    "accuracy": 0.9926851114649682,
+    "precision": 0.9927438030546548,
+    "recall": 0.9926851114649682,
+    "f1": 0.9925544162778881,
+    "false_positive_rate": 0.0764828303850156,
+    "roc_auc": 0.9880763127208174,
+    "pr_auc": 0.998347798657574,
+    "classes": [
+      "attack",
+      "normal"
+    ],
+    "split": "explicit episode-aware train/test frames",
+    "excluded_features": [
+      "actor_id",
+      "bytes_out",
+      "destination_ip",
+      "episode_id",
+      "event_id",
+      "label",
+      "scenario",
+      "source_ip"
+    ]
+  },
+  {
+    "condition": "without_action",
+    "seed": 42,
+    "model": "XGBoost",
+    "records": 20096,
+    "accuracy": 0.9779558121019108,
+    "precision": 0.9774479288765725,
+    "recall": 0.9779558121019108,
+    "f1": 0.9773148152231239,
+    "false_positive_rate": 0.17585848074921956,
+    "roc_auc": 0.9897327052505627,
+    "pr_auc": 0.9987208591347163,
+    "classes": [
+      "attack",
+      "normal"
+    ],
+    "split": "explicit episode-aware train/test frames",
+    "excluded_features": [
+      "action",
+      "actor_id",
+      "destination_ip",
+      "episode_id",
+      "event_id",
+      "label",
+      "scenario",
+      "source_ip"
+    ]
+  },
+  {
+    "condition": "without_result",
+    "seed": 42,
+    "model": "XGBoost",
+    "records": 20096,
+    "accuracy": 0.9872611464968153,
+    "precision": 0.9871018257628942,
+    "recall": 0.9872611464968153,
+    "f1": 0.9871272994508644,
+    "false_positive_rate": 0.08949011446409989,
+    "roc_auc": 0.9958070081477388,
+    "pr_auc": 0.9995230214487709,
+    "classes": [
+      "attack",
+      "normal"
+    ],
+    "split": "explicit episode-aware train/test frames",
+    "excluded_features": [
+      "actor_id",
+      "destination_ip",
+      "episode_id",
+      "event_id",
+      "label",
+      "result",
+      "scenario",
+      "source_ip"
+    ]
+  }
+]

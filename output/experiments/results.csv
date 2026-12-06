@@ -1,0 +1,5 @@
+level,records,identifier_exposure,rule_accuracy,rule_detection_rate
+L0,1100,1100,1.0,1.0
+L1,1100,1100,1.0,1.0
+L2,1100,1100,0.9890909090909091,0.88
+L3,1100,1100,0.9890909090909091,0.88

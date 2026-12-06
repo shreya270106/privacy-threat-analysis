@@ -1,0 +1,582 @@
+{
+  "dataset": "data/DEVELOPER_HANDOFF/privacy_tradeoff_100000.csv",
+  "records": 100000,
+  "detector": "rule_based",
+  "detector_function": "threat_engine.detector.detect_attack",
+  "ground_truth_source": "CSV label, evaluation only",
+  "ground_truth_used_as_detector_input": false,
+  "detector_forbidden_fields": [
+    "label",
+    "scenario",
+    "episode_id",
+    "event_id",
+    "attack_type",
+    "is_attack"
+  ],
+  "levels": {
+    "L0": {
+      "binary": {
+        "total_records": 100000,
+        "records_evaluated": 100000,
+        "unknown_ground_truth_records": 0,
+        "attack_records": 9091,
+        "normal_records": 90909,
+        "detected_attack_records": 1247,
+        "true_positive": 1247,
+        "true_negative": 90909,
+        "false_positive": 0,
+        "false_negative": 7844,
+        "precision": 1.0,
+        "recall": 0.13716862831371687,
+        "f1": 0.24124588895337593,
+        "accuracy": 0.92156,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "balanced_accuracy": 0.5685843141568584,
+        "macro_f1": 0.5999440525531609,
+        "confusion_matrix": {
+          "labels": [
+            "normal",
+            "attack"
+          ],
+          "rows": [
+            [
+              90909,
+              0
+            ],
+            [
+              7844,
+              1247
+            ]
+          ],
+          "row_definition": "ground_truth",
+          "column_definition": "binary_prediction"
+        }
+      },
+      "multiclass": {
+        "total_records": 100000,
+        "correct_predictions": 90909,
+        "accuracy": 0.90909,
+        "attack_records": 9091,
+        "detected_attacks": 1247,
+        "attack_detection_rate": 0.13716862831371687,
+        "supported_detections": 1247,
+        "false_positive_records": 0,
+        "false_negative_records": 7844,
+        "unsupported_attack_records": 9091,
+        "attack_category_errors": 9091,
+        "unsupported_attack_predictions": {
+          "ATTACK->WEB_RECON": 301,
+          "ATTACK->BRUTE_FORCE": 608,
+          "ATTACK->DATA_EXFILTRATION": 338
+        },
+        "category_evaluated_records": 90909,
+        "category_unsupported_records": 9091,
+        "category_correct_predictions": 90909,
+        "category_accuracy": 1.0,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0,
+        "unknown_predictions": [],
+        "per_class": {
+          "BRUTE_FORCE": {
+            "true_positive": 0,
+            "false_positive": 608,
+            "false_negative": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "WEB_RECON": {
+            "true_positive": 0,
+            "false_positive": 301,
+            "false_negative": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DATA_EXFILTRATION": {
+            "true_positive": 0,
+            "false_positive": 338,
+            "false_negative": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "NONE",
+            "BRUTE_FORCE",
+            "WEB_RECON",
+            "DATA_EXFILTRATION",
+            "ATTACK"
+          ],
+          "rows": [
+            [
+              90909,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              7844,
+              608,
+              301,
+              338,
+              0
+            ]
+          ],
+          "row_definition": "ground_truth",
+          "column_definition": "prediction"
+        },
+        "unsupported_ground_truth": {
+          "ATTACK": 9091
+        }
+      }
+    },
+    "L1": {
+      "binary": {
+        "total_records": 100000,
+        "records_evaluated": 100000,
+        "unknown_ground_truth_records": 0,
+        "attack_records": 9091,
+        "normal_records": 90909,
+        "detected_attack_records": 1247,
+        "true_positive": 1247,
+        "true_negative": 90909,
+        "false_positive": 0,
+        "false_negative": 7844,
+        "precision": 1.0,
+        "recall": 0.13716862831371687,
+        "f1": 0.24124588895337593,
+        "accuracy": 0.92156,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "balanced_accuracy": 0.5685843141568584,
+        "macro_f1": 0.5999440525531609,
+        "confusion_matrix": {
+          "labels": [
+            "normal",
+            "attack"
+          ],
+          "rows": [
+            [
+              90909,
+              0
+            ],
+            [
+              7844,
+              1247
+            ]
+          ],
+          "row_definition": "ground_truth",
+          "column_definition": "binary_prediction"
+        }
+      },
+      "multiclass": {
+        "total_records": 100000,
+        "correct_predictions": 90909,
+        "accuracy": 0.90909,
+        "attack_records": 9091,
+        "detected_attacks": 1247,
+        "attack_detection_rate": 0.13716862831371687,
+        "supported_detections": 1247,
+        "false_positive_records": 0,
+        "false_negative_records": 7844,
+        "unsupported_attack_records": 9091,
+        "attack_category_errors": 9091,
+        "unsupported_attack_predictions": {
+          "ATTACK->WEB_RECON": 301,
+          "ATTACK->BRUTE_FORCE": 608,
+          "ATTACK->DATA_EXFILTRATION": 338
+        },
+        "category_evaluated_records": 90909,
+        "category_unsupported_records": 9091,
+        "category_correct_predictions": 90909,
+        "category_accuracy": 1.0,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0,
+        "unknown_predictions": [],
+        "per_class": {
+          "BRUTE_FORCE": {
+            "true_positive": 0,
+            "false_positive": 608,
+            "false_negative": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "WEB_RECON": {
+            "true_positive": 0,
+            "false_positive": 301,
+            "false_negative": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DATA_EXFILTRATION": {
+            "true_positive": 0,
+            "false_positive": 338,
+            "false_negative": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "NONE",
+            "BRUTE_FORCE",
+            "WEB_RECON",
+            "DATA_EXFILTRATION",
+            "ATTACK"
+          ],
+          "rows": [
+            [
+              90909,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              7844,
+              608,
+              301,
+              338,
+              0
+            ]
+          ],
+          "row_definition": "ground_truth",
+          "column_definition": "prediction"
+        },
+        "unsupported_ground_truth": {
+          "ATTACK": 9091
+        }
+      }
+    },
+    "L2": {
+      "binary": {
+        "total_records": 100000,
+        "records_evaluated": 100000,
+        "unknown_ground_truth_records": 0,
+        "attack_records": 9091,
+        "normal_records": 90909,
+        "detected_attack_records": 663,
+        "true_positive": 663,
+        "true_negative": 90909,
+        "false_positive": 0,
+        "false_negative": 8428,
+        "precision": 1.0,
+        "recall": 0.07292927070729292,
+        "f1": 0.13594422800902195,
+        "accuracy": 0.91572,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "balanced_accuracy": 0.5364646353536464,
+        "macro_f1": 0.5458218454049084,
+        "confusion_matrix": {
+          "labels": [
+            "normal",
+            "attack"
+          ],
+          "rows": [
+            [
+              90909,
+              0
+            ],
+            [
+              8428,
+              663
+            ]
+          ],
+          "row_definition": "ground_truth",
+          "column_definition": "binary_prediction"
+        }
+      },
+      "multiclass": {
+        "total_records": 100000,
+        "correct_predictions": 90909,
+        "accuracy": 0.90909,
+        "attack_records": 9091,
+        "detected_attacks": 663,
+        "attack_detection_rate": 0.07292927070729292,
+        "supported_detections": 663,
+        "false_positive_records": 0,
+        "false_negative_records": 8428,
+        "unsupported_attack_records": 9091,
+        "attack_category_errors": 9091,
+        "unsupported_attack_predictions": {
+          "ATTACK->BRUTE_FORCE": 663
+        },
+        "category_evaluated_records": 90909,
+        "category_unsupported_records": 9091,
+        "category_correct_predictions": 90909,
+        "category_accuracy": 1.0,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0,
+        "unknown_predictions": [],
+        "per_class": {
+          "BRUTE_FORCE": {
+            "true_positive": 0,
+            "false_positive": 663,
+            "false_negative": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "WEB_RECON": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DATA_EXFILTRATION": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "NONE",
+            "BRUTE_FORCE",
+            "WEB_RECON",
+            "DATA_EXFILTRATION",
+            "ATTACK"
+          ],
+          "rows": [
+            [
+              90909,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              8428,
+              663,
+              0,
+              0,
+              0
+            ]
+          ],
+          "row_definition": "ground_truth",
+          "column_definition": "prediction"
+        },
+        "unsupported_ground_truth": {
+          "ATTACK": 9091
+        }
+      }
+    },
+    "L3": {
+      "binary": {
+        "total_records": 100000,
+        "records_evaluated": 100000,
+        "unknown_ground_truth_records": 0,
+        "attack_records": 9091,
+        "normal_records": 90909,
+        "detected_attack_records": 792,
+        "true_positive": 792,
+        "true_negative": 90909,
+        "false_positive": 0,
+        "false_negative": 8299,
+        "precision": 1.0,
+        "recall": 0.08711912880871191,
+        "f1": 0.16027522007487605,
+        "accuracy": 0.91701,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "balanced_accuracy": 0.5435595644043559,
+        "macro_f1": 0.5583115765948736,
+        "confusion_matrix": {
+          "labels": [
+            "normal",
+            "attack"
+          ],
+          "rows": [
+            [
+              90909,
+              0
+            ],
+            [
+              8299,
+              792
+            ]
+          ],
+          "row_definition": "ground_truth",
+          "column_definition": "binary_prediction"
+        }
+      },
+      "multiclass": {
+        "total_records": 100000,
+        "correct_predictions": 90909,
+        "accuracy": 0.90909,
+        "attack_records": 9091,
+        "detected_attacks": 792,
+        "attack_detection_rate": 0.08711912880871191,
+        "supported_detections": 792,
+        "false_positive_records": 0,
+        "false_negative_records": 8299,
+        "unsupported_attack_records": 9091,
+        "attack_category_errors": 9091,
+        "unsupported_attack_predictions": {
+          "OTHER_ATTACK->BRUTE_FORCE": 792
+        },
+        "category_evaluated_records": 90909,
+        "category_unsupported_records": 9091,
+        "category_correct_predictions": 90909,
+        "category_accuracy": 1.0,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0,
+        "unknown_predictions": [],
+        "per_class": {
+          "BRUTE_FORCE": {
+            "true_positive": 0,
+            "false_positive": 792,
+            "false_negative": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "WEB_RECON": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DATA_EXFILTRATION": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "NONE",
+            "BRUTE_FORCE",
+            "WEB_RECON",
+            "DATA_EXFILTRATION",
+            "OTHER_ATTACK"
+          ],
+          "rows": [
+            [
+              90909,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              8299,
+              792,
+              0,
+              0,
+              0
+            ]
+          ],
+          "row_definition": "ground_truth",
+          "column_definition": "prediction"
+        },
+        "unsupported_ground_truth": {
+          "OTHER_ATTACK": 9091
+        }
+      }
+    }
+  }
+}

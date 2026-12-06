@@ -1,0 +1,42 @@
+DATASET DESCRIPTION
+===================
+
+Project: Privacy-Preserving Log Monitoring and Security-Privacy Tradeoff
+
+Dataset Name: privacy_tradeoff_100000
+
+Total Records: 100,000
+Normal Records: 90,909
+Attack Records: 9,091
+Normal Percentage: 90.909%
+Attack Percentage: 9.091%
+
+File Formats:
+1. JSONL
+2. CSV
+
+Dataset Characteristics:
+- 100,000 synthetic security log records.
+- 100 unique actors.
+- Contains normal and attack-related events.
+- Includes network, authentication, system and security-related information.
+- Designed for privacy-preserving log monitoring and threat detection research.
+
+Validation Summary:
+- Duplicate rows: 0
+- Missing values: 0
+- Invalid source IPs: 0 (previous validation)
+- Bytes-out values: reviewed
+- Destination ports: reviewed
+- Actor distribution: reviewed
+
+Observations:
+- Attack records have a higher average bytes_out value.
+- Some destination ports appear exclusively in attack records.
+- Destination port 0 is reserved and requires contextual interpretation.
+- Normal and attack records are not perfectly balanced.
+- Some synthetic patterns may influence machine learning results.
+
+Important:
+This is a synthetic dataset created for academic research and development.
+Original dataset files must remain unchanged.

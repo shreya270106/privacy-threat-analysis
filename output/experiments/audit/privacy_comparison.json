@@ -1,0 +1,66 @@
+{
+  "L0": {
+    "level": "L0",
+    "records": 100000,
+    "direct_identifier_exposure_records": 100000,
+    "quasi_identifier_exposure_records": 99979,
+    "nested_sensitive_fields": 0,
+    "suppression_rate": 0.0,
+    "k_anonymity": {
+      "k": 3,
+      "compliant": 21,
+      "violations": 99979
+    },
+    "guarantee": "empirical indicator; no formal differential-privacy guarantee",
+    "information_loss": 0.0,
+    "utility_retention_indicator": 1.0
+  },
+  "L1": {
+    "level": "L1",
+    "records": 100000,
+    "direct_identifier_exposure_records": 0,
+    "quasi_identifier_exposure_records": 99979,
+    "nested_sensitive_fields": 0,
+    "suppression_rate": 0.0,
+    "k_anonymity": {
+      "k": 3,
+      "compliant": 21,
+      "violations": 99979
+    },
+    "guarantee": "empirical indicator; no formal differential-privacy guarantee",
+    "information_loss": 0.2857142857142857,
+    "utility_retention_indicator": 0.7142857142857143
+  },
+  "L2": {
+    "level": "L2",
+    "records": 100000,
+    "direct_identifier_exposure_records": 0,
+    "quasi_identifier_exposure_records": 79169,
+    "nested_sensitive_fields": 0,
+    "suppression_rate": 0.0,
+    "k_anonymity": {
+      "k": 3,
+      "compliant": 20831,
+      "violations": 79169
+    },
+    "guarantee": "empirical indicator; no formal differential-privacy guarantee",
+    "information_loss": 0.5714285714285714,
+    "utility_retention_indicator": 0.4285714285714286
+  },
+  "L3": {
+    "level": "L3",
+    "records": 100000,
+    "direct_identifier_exposure_records": 0,
+    "quasi_identifier_exposure_records": 141,
+    "nested_sensitive_fields": 0,
+    "suppression_rate": 0.0,
+    "k_anonymity": {
+      "k": 3,
+      "compliant": 99859,
+      "violations": 141
+    },
+    "guarantee": "empirical indicator; no formal differential-privacy guarantee",
+    "information_loss": 0.5714285714285714,
+    "utility_retention_indicator": 0.4285714285714286
+  }
+}

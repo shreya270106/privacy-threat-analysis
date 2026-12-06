@@ -1,0 +1,50 @@
+{
+  "dataset": "data/DEVELOPER_HANDOFF/privacy_tradeoff_100000.csv",
+  "output_dir": "output\\experiments\\repaired_csv_xgboost",
+  "seed": 42,
+  "target": "label",
+  "excluded_features": [
+    "actor_id",
+    "destination_ip",
+    "episode_id",
+    "event_id",
+    "label",
+    "scenario",
+    "source_ip"
+  ],
+  "split": {
+    "split_method": "GroupShuffleSplit",
+    "group": "episode_id",
+    "test_size": 0.2,
+    "train_records": 79904,
+    "test_records": 20096,
+    "train_episode_count": 73689,
+    "test_episode_count": 18423,
+    "episode_overlap_count": 0,
+    "same_split_indices_for_all_levels": true,
+    "label_excluded_from_features": true,
+    "base_excluded_features": [
+      "episode_id",
+      "event_id",
+      "label",
+      "scenario"
+    ],
+    "privacy_excluded_features": [
+      "actor_id",
+      "destination_ip",
+      "episode_id",
+      "event_id",
+      "label",
+      "scenario",
+      "source_ip"
+    ]
+  },
+  "privacy_levels": [
+    "L0",
+    "L1",
+    "L2",
+    "L3"
+  ],
+  "shared_representation": true,
+  "rule_based_detector_used": false
+}

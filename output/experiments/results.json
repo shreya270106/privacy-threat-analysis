@@ -1,0 +1,202 @@
+[
+  {
+    "level": "L0",
+    "privacy": {
+      "level": "L0",
+      "records": 1100,
+      "identifier_exposure": 1100,
+      "nested_sensitive_fields": 0,
+      "suppression_rate": 0.0,
+      "k_anonymity": {
+        "k": 3,
+        "compliant": 0,
+        "violations": 1100
+      },
+      "guarantee": "empirical indicator; no formal differential-privacy guarantee"
+    },
+    "rule_based": {
+      "total_records": 1100,
+      "correct_predictions": 1100,
+      "accuracy": 1.0,
+      "attack_records": 100,
+      "detected_attacks": 100,
+      "attack_detection_rate": 1.0,
+      "per_class": {
+        "BRUTE_FORCE": {
+          "true_positive": 40,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "WEB_RECON": {
+          "true_positive": 30,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DATA_EXFILTRATION": {
+          "true_positive": 30,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    }
+  },
+  {
+    "level": "L1",
+    "privacy": {
+      "level": "L1",
+      "records": 1100,
+      "identifier_exposure": 1100,
+      "nested_sensitive_fields": 0,
+      "suppression_rate": 0.0,
+      "k_anonymity": {
+        "k": 3,
+        "compliant": 0,
+        "violations": 1100
+      },
+      "guarantee": "empirical indicator; no formal differential-privacy guarantee"
+    },
+    "rule_based": {
+      "total_records": 1100,
+      "correct_predictions": 1100,
+      "accuracy": 1.0,
+      "attack_records": 100,
+      "detected_attacks": 100,
+      "attack_detection_rate": 1.0,
+      "per_class": {
+        "BRUTE_FORCE": {
+          "true_positive": 40,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "WEB_RECON": {
+          "true_positive": 30,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DATA_EXFILTRATION": {
+          "true_positive": 30,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    }
+  },
+  {
+    "level": "L2",
+    "privacy": {
+      "level": "L2",
+      "records": 1100,
+      "identifier_exposure": 1100,
+      "nested_sensitive_fields": 0,
+      "suppression_rate": 0.0,
+      "k_anonymity": {
+        "k": 3,
+        "compliant": 1000,
+        "violations": 100
+      },
+      "guarantee": "empirical indicator; no formal differential-privacy guarantee"
+    },
+    "rule_based": {
+      "total_records": 1100,
+      "correct_predictions": 1088,
+      "accuracy": 0.9890909090909091,
+      "attack_records": 100,
+      "detected_attacks": 88,
+      "attack_detection_rate": 0.88,
+      "per_class": {
+        "BRUTE_FORCE": {
+          "true_positive": 40,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "WEB_RECON": {
+          "true_positive": 30,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DATA_EXFILTRATION": {
+          "true_positive": 18,
+          "false_positive": 0,
+          "false_negative": 12,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999
+        }
+      }
+    }
+  },
+  {
+    "level": "L3",
+    "privacy": {
+      "level": "L3",
+      "records": 1100,
+      "identifier_exposure": 1100,
+      "nested_sensitive_fields": 0,
+      "suppression_rate": 0.0,
+      "k_anonymity": {
+        "k": 3,
+        "compliant": 1100,
+        "violations": 0
+      },
+      "guarantee": "empirical indicator; no formal differential-privacy guarantee"
+    },
+    "rule_based": {
+      "total_records": 1100,
+      "correct_predictions": 1088,
+      "accuracy": 0.9890909090909091,
+      "attack_records": 100,
+      "detected_attacks": 88,
+      "attack_detection_rate": 0.88,
+      "per_class": {
+        "BRUTE_FORCE": {
+          "true_positive": 40,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "WEB_RECON": {
+          "true_positive": 30,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DATA_EXFILTRATION": {
+          "true_positive": 18,
+          "false_positive": 0,
+          "false_negative": 12,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999
+        }
+      }
+    }
+  }
+]

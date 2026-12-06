@@ -1,0 +1,5 @@
+categorical_generalization_records,direct_identifier_exposure_records,equivalence_classes,information_loss,ip_network_generalization_records,level,missing_quasi_values,quasi_identifier_exposure_records,suppression_rate,timestamp_generalization_records,violating_equivalence_classes
+0,100000,99698,0.0,0,L0,0,99979,0.0,0,99691
+0,0,99698,0.2857142857142857,100000,L1,0,99979,0.0,0,99691
+100000,0,71029,0.5714285714285714,100000,L2,0,79169,0.0,100000,65647
+100000,0,4854,0.5714285714285714,100000,L3,0,141,0.0,100000,82

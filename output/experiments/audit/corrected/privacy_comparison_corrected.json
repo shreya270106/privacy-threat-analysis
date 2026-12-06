@@ -1,0 +1,286 @@
+{
+  "L0": {
+    "level": "L0",
+    "records": 100000,
+    "direct_identifier_exposure_records": 100000,
+    "quasi_identifier_exposure_records": 99979,
+    "nested_sensitive_fields": 0,
+    "suppression_rate": 0.0,
+    "k_anonymity": {
+      "fields": [
+        "actor",
+        "source_ip",
+        "timestamp",
+        "action"
+      ],
+      "k": 3,
+      "equivalence_classes": 99698,
+      "violating_equivalence_classes": 99691,
+      "violating_records": 99979,
+      "compliant_records": 21,
+      "missing_values_in_quasi_identifiers": 0
+    },
+    "guarantee": "empirical indicator; no formal differential-privacy guarantee",
+    "information_loss": 0.0,
+    "granular_information_loss": {
+      "records": 100000,
+      "attributes": {
+        "actor": {
+          "changed_records": 0,
+          "retained_records": 100000,
+          "change_rate": 0.0
+        },
+        "source_ip": {
+          "changed_records": 0,
+          "retained_records": 100000,
+          "change_rate": 0.0
+        },
+        "timestamp": {
+          "changed_records": 0,
+          "retained_records": 100000,
+          "change_rate": 0.0
+        },
+        "action": {
+          "changed_records": 0,
+          "retained_records": 100000,
+          "change_rate": 0.0
+        },
+        "result": {
+          "changed_records": 0,
+          "retained_records": 100000,
+          "change_rate": 0.0
+        },
+        "attack_type": {
+          "changed_records": 0,
+          "retained_records": 100000,
+          "change_rate": 0.0
+        },
+        "resource_details": {
+          "changed_records": 0,
+          "retained_records": 100000,
+          "change_rate": 0.0
+        }
+      },
+      "timestamp_generalization_records": 0,
+      "ip_network_generalization_records": 0,
+      "categorical_generalization_records": 0,
+      "suppressed_records": 0,
+      "suppression_rate": 0.0,
+      "definition": "Observed field changes between aligned normalized records; not an information-theoretic or formal privacy guarantee."
+    },
+    "utility_retention_indicator": 1.0
+  },
+  "L1": {
+    "level": "L1",
+    "records": 100000,
+    "direct_identifier_exposure_records": 0,
+    "quasi_identifier_exposure_records": 99979,
+    "nested_sensitive_fields": 0,
+    "suppression_rate": 0.0,
+    "k_anonymity": {
+      "fields": [
+        "actor",
+        "source_ip",
+        "timestamp",
+        "action"
+      ],
+      "k": 3,
+      "equivalence_classes": 99698,
+      "violating_equivalence_classes": 99691,
+      "violating_records": 99979,
+      "compliant_records": 21,
+      "missing_values_in_quasi_identifiers": 0
+    },
+    "guarantee": "empirical indicator; no formal differential-privacy guarantee",
+    "information_loss": 0.2857142857142857,
+    "granular_information_loss": {
+      "records": 100000,
+      "attributes": {
+        "actor": {
+          "changed_records": 100000,
+          "retained_records": 0,
+          "change_rate": 1.0
+        },
+        "source_ip": {
+          "changed_records": 100000,
+          "retained_records": 0,
+          "change_rate": 1.0
+        },
+        "timestamp": {
+          "changed_records": 0,
+          "retained_records": 100000,
+          "change_rate": 0.0
+        },
+        "action": {
+          "changed_records": 0,
+          "retained_records": 100000,
+          "change_rate": 0.0
+        },
+        "result": {
+          "changed_records": 0,
+          "retained_records": 100000,
+          "change_rate": 0.0
+        },
+        "attack_type": {
+          "changed_records": 0,
+          "retained_records": 100000,
+          "change_rate": 0.0
+        },
+        "resource_details": {
+          "changed_records": 0,
+          "retained_records": 100000,
+          "change_rate": 0.0
+        }
+      },
+      "timestamp_generalization_records": 0,
+      "ip_network_generalization_records": 100000,
+      "categorical_generalization_records": 0,
+      "suppressed_records": 0,
+      "suppression_rate": 0.0,
+      "definition": "Observed field changes between aligned normalized records; not an information-theoretic or formal privacy guarantee."
+    },
+    "utility_retention_indicator": 0.7142857142857143
+  },
+  "L2": {
+    "level": "L2",
+    "records": 100000,
+    "direct_identifier_exposure_records": 0,
+    "quasi_identifier_exposure_records": 79169,
+    "nested_sensitive_fields": 0,
+    "suppression_rate": 0.0,
+    "k_anonymity": {
+      "fields": [
+        "actor",
+        "source_ip",
+        "timestamp",
+        "action"
+      ],
+      "k": 3,
+      "equivalence_classes": 71029,
+      "violating_equivalence_classes": 65647,
+      "violating_records": 79169,
+      "compliant_records": 20831,
+      "missing_values_in_quasi_identifiers": 0
+    },
+    "guarantee": "empirical indicator; no formal differential-privacy guarantee",
+    "information_loss": 0.5714285714285714,
+    "granular_information_loss": {
+      "records": 100000,
+      "attributes": {
+        "actor": {
+          "changed_records": 100000,
+          "retained_records": 0,
+          "change_rate": 1.0
+        },
+        "source_ip": {
+          "changed_records": 100000,
+          "retained_records": 0,
+          "change_rate": 1.0
+        },
+        "timestamp": {
+          "changed_records": 100000,
+          "retained_records": 0,
+          "change_rate": 1.0
+        },
+        "action": {
+          "changed_records": 100000,
+          "retained_records": 0,
+          "change_rate": 1.0
+        },
+        "result": {
+          "changed_records": 0,
+          "retained_records": 100000,
+          "change_rate": 0.0
+        },
+        "attack_type": {
+          "changed_records": 0,
+          "retained_records": 100000,
+          "change_rate": 0.0
+        },
+        "resource_details": {
+          "changed_records": 0,
+          "retained_records": 100000,
+          "change_rate": 0.0
+        }
+      },
+      "timestamp_generalization_records": 100000,
+      "ip_network_generalization_records": 100000,
+      "categorical_generalization_records": 100000,
+      "suppressed_records": 0,
+      "suppression_rate": 0.0,
+      "definition": "Observed field changes between aligned normalized records; not an information-theoretic or formal privacy guarantee."
+    },
+    "utility_retention_indicator": 0.4285714285714286
+  },
+  "L3": {
+    "level": "L3",
+    "records": 100000,
+    "direct_identifier_exposure_records": 0,
+    "quasi_identifier_exposure_records": 141,
+    "nested_sensitive_fields": 0,
+    "suppression_rate": 0.0,
+    "k_anonymity": {
+      "fields": [
+        "actor",
+        "source_ip",
+        "timestamp",
+        "action"
+      ],
+      "k": 3,
+      "equivalence_classes": 4854,
+      "violating_equivalence_classes": 82,
+      "violating_records": 141,
+      "compliant_records": 99859,
+      "missing_values_in_quasi_identifiers": 0
+    },
+    "guarantee": "empirical indicator; no formal differential-privacy guarantee",
+    "information_loss": 0.5714285714285714,
+    "granular_information_loss": {
+      "records": 100000,
+      "attributes": {
+        "actor": {
+          "changed_records": 100000,
+          "retained_records": 0,
+          "change_rate": 1.0
+        },
+        "source_ip": {
+          "changed_records": 100000,
+          "retained_records": 0,
+          "change_rate": 1.0
+        },
+        "timestamp": {
+          "changed_records": 100000,
+          "retained_records": 0,
+          "change_rate": 1.0
+        },
+        "action": {
+          "changed_records": 100000,
+          "retained_records": 0,
+          "change_rate": 1.0
+        },
+        "result": {
+          "changed_records": 0,
+          "retained_records": 100000,
+          "change_rate": 0.0
+        },
+        "attack_type": {
+          "changed_records": 0,
+          "retained_records": 100000,
+          "change_rate": 0.0
+        },
+        "resource_details": {
+          "changed_records": 0,
+          "retained_records": 100000,
+          "change_rate": 0.0
+        }
+      },
+      "timestamp_generalization_records": 100000,
+      "ip_network_generalization_records": 100000,
+      "categorical_generalization_records": 100000,
+      "suppressed_records": 0,
+      "suppression_rate": 0.0,
+      "definition": "Observed field changes between aligned normalized records; not an information-theoretic or formal privacy guarantee."
+    },
+    "utility_retention_indicator": 0.4285714285714286
+  }
+}

@@ -1,0 +1,13 @@
+field_name,data_type,description,sample_value
+event_id,str,To be confirmed by development team,EV095534
+timestamp,"datetime64[us, UTC]",To be confirmed by development team,2026-02-10 01:09:55+00:00
+scenario,str,To be confirmed by development team,sql_injection
+label,str,To be confirmed by development team,attack
+episode_id,str,To be confirmed by development team,EXP_SQL_INJECTION_000022
+actor_id,str,To be confirmed by development team,user_046
+source_ip,str,To be confirmed by development team,203.0.113.10
+destination_ip,str,To be confirmed by development team,10.0.1.229
+action,str,To be confirmed by development team,WEB_REQUEST
+result,str,To be confirmed by development team,SUCCESS
+destination_port,int64,To be confirmed by development team,3306
+bytes_out,int64,To be confirmed by development team,8183

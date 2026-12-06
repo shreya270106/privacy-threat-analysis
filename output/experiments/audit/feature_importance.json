@@ -1,0 +1,362 @@
+[
+  {
+    "condition": "primary_L0",
+    "seed": 42,
+    "feature": "result",
+    "importance": 0.8033356666564941
+  },
+  {
+    "condition": "primary_L0",
+    "seed": 42,
+    "feature": "bytes_out",
+    "importance": 0.14186806976795197
+  },
+  {
+    "condition": "primary_L0",
+    "seed": 42,
+    "feature": "action",
+    "importance": 0.03436581417918205
+  },
+  {
+    "condition": "primary_L0",
+    "seed": 42,
+    "feature": "destination_port",
+    "importance": 0.017273683100938797
+  },
+  {
+    "condition": "primary_L0",
+    "seed": 42,
+    "feature": "timestamp",
+    "importance": 0.003156824503093958
+  },
+  {
+    "condition": "primary_L1",
+    "seed": 42,
+    "feature": "result",
+    "importance": 0.8033356666564941
+  },
+  {
+    "condition": "primary_L1",
+    "seed": 42,
+    "feature": "bytes_out",
+    "importance": 0.14186806976795197
+  },
+  {
+    "condition": "primary_L1",
+    "seed": 42,
+    "feature": "action",
+    "importance": 0.03436581417918205
+  },
+  {
+    "condition": "primary_L1",
+    "seed": 42,
+    "feature": "destination_port",
+    "importance": 0.017273683100938797
+  },
+  {
+    "condition": "primary_L1",
+    "seed": 42,
+    "feature": "timestamp",
+    "importance": 0.003156824503093958
+  },
+  {
+    "condition": "primary_L2",
+    "seed": 42,
+    "feature": "result",
+    "importance": 0.8248000144958496
+  },
+  {
+    "condition": "primary_L2",
+    "seed": 42,
+    "feature": "bytes_out",
+    "importance": 0.12931372225284576
+  },
+  {
+    "condition": "primary_L2",
+    "seed": 42,
+    "feature": "action",
+    "importance": 0.023651907220482826
+  },
+  {
+    "condition": "primary_L2",
+    "seed": 42,
+    "feature": "destination_port",
+    "importance": 0.01829613745212555
+  },
+  {
+    "condition": "primary_L2",
+    "seed": 42,
+    "feature": "timestamp",
+    "importance": 0.0039382679387927055
+  },
+  {
+    "condition": "primary_L3",
+    "seed": 42,
+    "feature": "result",
+    "importance": 0.8195287585258484
+  },
+  {
+    "condition": "primary_L3",
+    "seed": 42,
+    "feature": "bytes_out",
+    "importance": 0.13387125730514526
+  },
+  {
+    "condition": "primary_L3",
+    "seed": 42,
+    "feature": "action",
+    "importance": 0.024091186001896858
+  },
+  {
+    "condition": "primary_L3",
+    "seed": 42,
+    "feature": "destination_port",
+    "importance": 0.01836283877491951
+  },
+  {
+    "condition": "primary_L3",
+    "seed": 42,
+    "feature": "timestamp",
+    "importance": 0.004146029241383076
+  },
+  {
+    "condition": "primary_L0",
+    "seed": 123,
+    "feature": "result",
+    "importance": 0.797841489315033
+  },
+  {
+    "condition": "primary_L0",
+    "seed": 123,
+    "feature": "bytes_out",
+    "importance": 0.14132153987884521
+  },
+  {
+    "condition": "primary_L0",
+    "seed": 123,
+    "feature": "action",
+    "importance": 0.03760150447487831
+  },
+  {
+    "condition": "primary_L0",
+    "seed": 123,
+    "feature": "destination_port",
+    "importance": 0.019964974373579025
+  },
+  {
+    "condition": "primary_L0",
+    "seed": 123,
+    "feature": "timestamp",
+    "importance": 0.0032705082558095455
+  },
+  {
+    "condition": "primary_L1",
+    "seed": 123,
+    "feature": "result",
+    "importance": 0.797841489315033
+  },
+  {
+    "condition": "primary_L1",
+    "seed": 123,
+    "feature": "bytes_out",
+    "importance": 0.14132153987884521
+  },
+  {
+    "condition": "primary_L1",
+    "seed": 123,
+    "feature": "action",
+    "importance": 0.03760150447487831
+  },
+  {
+    "condition": "primary_L1",
+    "seed": 123,
+    "feature": "destination_port",
+    "importance": 0.019964974373579025
+  },
+  {
+    "condition": "primary_L1",
+    "seed": 123,
+    "feature": "timestamp",
+    "importance": 0.0032705082558095455
+  },
+  {
+    "condition": "primary_L2",
+    "seed": 123,
+    "feature": "result",
+    "importance": 0.8075960278511047
+  },
+  {
+    "condition": "primary_L2",
+    "seed": 123,
+    "feature": "bytes_out",
+    "importance": 0.13562710583209991
+  },
+  {
+    "condition": "primary_L2",
+    "seed": 123,
+    "feature": "action",
+    "importance": 0.03094354271888733
+  },
+  {
+    "condition": "primary_L2",
+    "seed": 123,
+    "feature": "destination_port",
+    "importance": 0.02045135572552681
+  },
+  {
+    "condition": "primary_L2",
+    "seed": 123,
+    "feature": "timestamp",
+    "importance": 0.00538203539326787
+  },
+  {
+    "condition": "primary_L3",
+    "seed": 123,
+    "feature": "result",
+    "importance": 0.8063944578170776
+  },
+  {
+    "condition": "primary_L3",
+    "seed": 123,
+    "feature": "bytes_out",
+    "importance": 0.1373921036720276
+  },
+  {
+    "condition": "primary_L3",
+    "seed": 123,
+    "feature": "action",
+    "importance": 0.030957762151956558
+  },
+  {
+    "condition": "primary_L3",
+    "seed": 123,
+    "feature": "destination_port",
+    "importance": 0.020437458530068398
+  },
+  {
+    "condition": "primary_L3",
+    "seed": 123,
+    "feature": "timestamp",
+    "importance": 0.0048182206228375435
+  },
+  {
+    "condition": "primary_L0",
+    "seed": 2026,
+    "feature": "result",
+    "importance": 0.8504136800765991
+  },
+  {
+    "condition": "primary_L0",
+    "seed": 2026,
+    "feature": "bytes_out",
+    "importance": 0.10428530722856522
+  },
+  {
+    "condition": "primary_L0",
+    "seed": 2026,
+    "feature": "action",
+    "importance": 0.027638379484415054
+  },
+  {
+    "condition": "primary_L0",
+    "seed": 2026,
+    "feature": "destination_port",
+    "importance": 0.014693714678287506
+  },
+  {
+    "condition": "primary_L0",
+    "seed": 2026,
+    "feature": "timestamp",
+    "importance": 0.002969023073092103
+  },
+  {
+    "condition": "primary_L1",
+    "seed": 2026,
+    "feature": "result",
+    "importance": 0.8504136800765991
+  },
+  {
+    "condition": "primary_L1",
+    "seed": 2026,
+    "feature": "bytes_out",
+    "importance": 0.10428530722856522
+  },
+  {
+    "condition": "primary_L1",
+    "seed": 2026,
+    "feature": "action",
+    "importance": 0.027638379484415054
+  },
+  {
+    "condition": "primary_L1",
+    "seed": 2026,
+    "feature": "destination_port",
+    "importance": 0.014693714678287506
+  },
+  {
+    "condition": "primary_L1",
+    "seed": 2026,
+    "feature": "timestamp",
+    "importance": 0.002969023073092103
+  },
+  {
+    "condition": "primary_L2",
+    "seed": 2026,
+    "feature": "result",
+    "importance": 0.8367506265640259
+  },
+  {
+    "condition": "primary_L2",
+    "seed": 2026,
+    "feature": "bytes_out",
+    "importance": 0.12457902729511261
+  },
+  {
+    "condition": "primary_L2",
+    "seed": 2026,
+    "feature": "destination_port",
+    "importance": 0.01823379285633564
+  },
+  {
+    "condition": "primary_L2",
+    "seed": 2026,
+    "feature": "action",
+    "importance": 0.016413945704698563
+  },
+  {
+    "condition": "primary_L2",
+    "seed": 2026,
+    "feature": "timestamp",
+    "importance": 0.004022552631795406
+  },
+  {
+    "condition": "primary_L3",
+    "seed": 2026,
+    "feature": "result",
+    "importance": 0.8357181549072266
+  },
+  {
+    "condition": "primary_L3",
+    "seed": 2026,
+    "feature": "bytes_out",
+    "importance": 0.1256793588399887
+  },
+  {
+    "condition": "primary_L3",
+    "seed": 2026,
+    "feature": "destination_port",
+    "importance": 0.018578823655843735
+  },
+  {
+    "condition": "primary_L3",
+    "seed": 2026,
+    "feature": "action",
+    "importance": 0.016396695747971535
+  },
+  {
+    "condition": "primary_L3",
+    "seed": 2026,
+    "feature": "timestamp",
+    "importance": 0.0036269461270421743
+  }
+]

@@ -1,0 +1,239 @@
+{
+  "seed": 42,
+  "dataset": "data/DEVELOPER_HANDOFF/privacy_tradeoff_100000.jsonl",
+  "records": 100000,
+  "split": {
+    "method": "GroupShuffleSplit",
+    "group": "episode_id",
+    "train_records": 79904,
+    "test_records": 20096
+  },
+  "within_level": {
+    "L0": {
+      "model": "XGBoost",
+      "records": 20096,
+      "accuracy": 0.994874601910828,
+      "precision": 0.9949034860823652,
+      "recall": 0.994874601910828,
+      "f1": 0.9948112852183337,
+      "false_positive_rate": 0.05359001040582726,
+      "roc_auc": 0.9974728337139184,
+      "pr_auc": 0.9996755662876172,
+      "confusion_matrix": [
+        [
+          1819,
+          103
+        ],
+        [
+          0,
+          18174
+        ]
+      ],
+      "classes": [
+        "attack",
+        "normal"
+      ],
+      "split": "explicit episode-aware train/test frames",
+      "excluded_features": [
+        "episode_id",
+        "event_id",
+        "label",
+        "scenario"
+      ]
+    },
+    "L1": {
+      "model": "XGBoost",
+      "records": 20096,
+      "accuracy": 0.9951731687898089,
+      "precision": 0.9951778078005115,
+      "recall": 0.9951731687898089,
+      "f1": 0.9951254065244054,
+      "false_positive_rate": 0.046826222684703434,
+      "roc_auc": 0.9972132319707049,
+      "pr_auc": 0.999619169832681,
+      "confusion_matrix": [
+        [
+          1832,
+          90
+        ],
+        [
+          7,
+          18167
+        ]
+      ],
+      "classes": [
+        "attack",
+        "normal"
+      ],
+      "split": "explicit episode-aware train/test frames",
+      "excluded_features": [
+        "episode_id",
+        "event_id",
+        "label",
+        "scenario"
+      ]
+    },
+    "L2": {
+      "model": "XGBoost",
+      "records": 20096,
+      "accuracy": 0.9875597133757962,
+      "precision": 0.9875312514699222,
+      "recall": 0.9875597133757962,
+      "f1": 0.9872556213967962,
+      "false_positive_rate": 0.11654526534859522,
+      "roc_auc": 0.9933513983853848,
+      "pr_auc": 0.9991459144036566,
+      "confusion_matrix": [
+        [
+          1698,
+          224
+        ],
+        [
+          26,
+          18148
+        ]
+      ],
+      "classes": [
+        "attack",
+        "normal"
+      ],
+      "split": "explicit episode-aware train/test frames",
+      "excluded_features": [
+        "episode_id",
+        "event_id",
+        "label",
+        "scenario"
+      ]
+    },
+    "L3": {
+      "model": "XGBoost",
+      "records": 20096,
+      "accuracy": 0.9879080414012739,
+      "precision": 0.9878775868498355,
+      "recall": 0.9879080414012739,
+      "f1": 0.9876235266776915,
+      "false_positive_rate": 0.11290322580645161,
+      "roc_auc": 0.9933235143869409,
+      "pr_auc": 0.9991370120620768,
+      "confusion_matrix": [
+        [
+          1705,
+          217
+        ],
+        [
+          26,
+          18148
+        ]
+      ],
+      "classes": [
+        "attack",
+        "normal"
+      ],
+      "split": "explicit episode-aware train/test frames",
+      "excluded_features": [
+        "episode_id",
+        "event_id",
+        "label",
+        "scenario"
+      ]
+    }
+  },
+  "cross_level": {
+    "L0_to_L1": {
+      "model": "XGBoost",
+      "records": 20096,
+      "accuracy": 0.990843949044586,
+      "precision": 0.9908976461163518,
+      "recall": 0.990843949044586,
+      "f1": 0.9906510712894077,
+      "false_positive_rate": 0.09261186264308012,
+      "roc_auc": 0.9973244244244588,
+      "pr_auc": 0.9996458846258962,
+      "confusion_matrix": [
+        [
+          1744,
+          178
+        ],
+        [
+          6,
+          18168
+        ]
+      ],
+      "classes": [
+        "attack",
+        "normal"
+      ],
+      "split": "explicit episode-aware train/test frames",
+      "excluded_features": [
+        "episode_id",
+        "event_id",
+        "label",
+        "scenario"
+      ]
+    },
+    "L0_to_L2": {
+      "model": "XGBoost",
+      "records": 20096,
+      "accuracy": 0.9669088375796179,
+      "precision": 0.9656170816450754,
+      "recall": 0.9669088375796179,
+      "f1": 0.9655927428111716,
+      "false_positive_rate": 0.25390218522372526,
+      "roc_auc": 0.9800707566480433,
+      "pr_auc": 0.9966194182767287,
+      "confusion_matrix": [
+        [
+          1434,
+          488
+        ],
+        [
+          177,
+          17997
+        ]
+      ],
+      "classes": [
+        "attack",
+        "normal"
+      ],
+      "split": "explicit episode-aware train/test frames",
+      "excluded_features": [
+        "episode_id",
+        "event_id",
+        "label",
+        "scenario"
+      ]
+    },
+    "L0_to_L3": {
+      "model": "XGBoost",
+      "records": 20096,
+      "accuracy": 0.9669088375796179,
+      "precision": 0.9656170816450754,
+      "recall": 0.9669088375796179,
+      "f1": 0.9655927428111716,
+      "false_positive_rate": 0.25390218522372526,
+      "roc_auc": 0.9800707566480433,
+      "pr_auc": 0.9966194182767287,
+      "confusion_matrix": [
+        [
+          1434,
+          488
+        ],
+        [
+          177,
+          17997
+        ]
+      ],
+      "classes": [
+        "attack",
+        "normal"
+      ],
+      "split": "explicit episode-aware train/test frames",
+      "excluded_features": [
+        "episode_id",
+        "event_id",
+        "label",
+        "scenario"
+      ]
+    }
+  }
+}
