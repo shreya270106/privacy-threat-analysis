@@ -1,0 +1,98 @@
+{
+  "reports": [
+    {
+      "dataset": "CICIDS2017",
+      "path": "data\\public\\CICIDS2017.csv",
+      "available": false,
+      "evaluation_status": "pending_dataset_not_available_locally",
+      "configuration": {
+        "official_source": "https://www.unb.ca/cic/datasets/ids-2017.html",
+        "terms_note": "Use the provider's current terms and attribution requirements; no license text is assumed here.",
+        "label_mappings": {
+          "BENIGN": "normal",
+          "attack": "attack"
+        },
+        "field_aliases": {
+          "event_id": [
+            "Flow ID"
+          ],
+          "timestamp": [
+            "Timestamp"
+          ],
+          "source_ip": [
+            "Source IP"
+          ],
+          "destination_ip": [
+            "Destination IP"
+          ],
+          "source_port": [
+            "Source Port"
+          ],
+          "destination_port": [
+            "Destination Port"
+          ],
+          "protocol": [
+            "Protocol"
+          ],
+          "label": [
+            "Label"
+          ]
+        },
+        "identifier_exclusions": [
+          "Flow ID",
+          "Source IP",
+          "Destination IP"
+        ],
+        "split_policy": "time-aware or flow/session-aware split; random row split is not sufficient"
+      }
+    },
+    {
+      "dataset": "UNSW-NB15",
+      "path": "data\\public\\UNSW-NB15.csv",
+      "available": false,
+      "evaluation_status": "pending_dataset_not_available_locally",
+      "configuration": {
+        "official_source": "https://research.unsw.edu.au/projects/unsw-nb15-dataset",
+        "terms_note": "Official page grants academic research use with required citation; commercial use requires agreement with the authors.",
+        "label_mappings": {
+          "0": "normal",
+          "1": "attack"
+        },
+        "category_field": "attack_cat",
+        "field_aliases": {
+          "event_id": [
+            "id"
+          ],
+          "timestamp": [
+            "Stime"
+          ],
+          "source_ip": [
+            "srcip"
+          ],
+          "destination_ip": [
+            "dstip"
+          ],
+          "source_port": [
+            "sport"
+          ],
+          "destination_port": [
+            "dsport"
+          ],
+          "protocol": [
+            "proto"
+          ],
+          "label": [
+            "label"
+          ]
+        },
+        "identifier_exclusions": [
+          "id",
+          "srcip",
+          "dstip"
+        ],
+        "split_policy": "use the provider partition where available, otherwise time/session-aware split"
+      }
+    }
+  ],
+  "external_evaluation_performed": false
+}

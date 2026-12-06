@@ -1,0 +1,3117 @@
+{
+  "dataset": "data/DEVELOPER_HANDOFF/privacy_tradeoff_100000.csv",
+  "model": "XGBoost",
+  "explanation_method": "XGBoost TreeSHAP prediction contributions",
+  "causal_claim": false,
+  "seed": 42,
+  "split": {
+    "method": "GroupShuffleSplit",
+    "group": "episode_id",
+    "test_size": 0.2,
+    "train_records": 79904,
+    "test_records": 20096,
+    "episode_overlap_count": 0
+  },
+  "excluded_features": [
+    "actor_id",
+    "attack_label",
+    "attack_type",
+    "destination_ip",
+    "episode_id",
+    "event_id",
+    "ground_truth",
+    "is_attack",
+    "label",
+    "label_state",
+    "malicious",
+    "scenario",
+    "source_ip",
+    "target"
+  ],
+  "levels": {
+    "L0": {
+      "metrics": {
+        "model": "XGBoost",
+        "records": 20096,
+        "accuracy": 0.9853702229299363,
+        "precision": 0.9852370540894245,
+        "recall": 0.9853702229299363,
+        "f1": 0.9850049367446276,
+        "macro_f1": 0.9556156739543449,
+        "weighted_f1": 0.9850049367446276,
+        "balanced_accuracy": 0.9342183267837428,
+        "false_positive_rate": 0.0025310883679982394,
+        "roc_auc": 0.9927785024563683,
+        "pr_auc": 0.9690290446810358,
+        "confusion_matrix": [
+          [
+            1674,
+            248
+          ],
+          [
+            46,
+            18128
+          ]
+        ],
+        "classes": [
+          "attack",
+          "normal"
+        ],
+        "per_class": [
+          {
+            "class": "attack",
+            "precision": 0.9732558139534884,
+            "recall": 0.8709677419354839,
+            "f1": 0.9192751235584844,
+            "support": 1922
+          },
+          {
+            "class": "normal",
+            "precision": 0.9865041358293426,
+            "recall": 0.9974689116320018,
+            "f1": 0.9919562243502053,
+            "support": 18174
+          }
+        ],
+        "class_distribution": {
+          "train": {
+            "attack": 7169,
+            "normal": 72735
+          },
+          "test": {
+            "attack": 1922,
+            "normal": 18174
+          }
+        },
+        "split": "explicit episode-aware train/test frames",
+        "excluded_features": [
+          "actor_id",
+          "attack_label",
+          "attack_type",
+          "destination_ip",
+          "episode_id",
+          "event_id",
+          "ground_truth",
+          "is_attack",
+          "label",
+          "label_state",
+          "malicious",
+          "scenario",
+          "source_ip",
+          "target"
+        ],
+        "features": [
+          "timestamp",
+          "action",
+          "result",
+          "destination_port",
+          "bytes_out"
+        ],
+        "feature_importance": [
+          {
+            "feature": "result",
+            "importance": 0.8317780494689941
+          },
+          {
+            "feature": "bytes_out",
+            "importance": 0.12551848590373993
+          },
+          {
+            "feature": "destination_port",
+            "importance": 0.020052654668688774
+          },
+          {
+            "feature": "action",
+            "importance": 0.018746264278888702
+          },
+          {
+            "feature": "timestamp",
+            "importance": 0.003904458601027727
+          }
+        ],
+        "representation": "shared_semantic_action_vocabulary",
+        "unknown_categories": {
+          "action": 0,
+          "result": 0
+        }
+      },
+      "explanation": {
+        "method": "XGBoost TreeSHAP prediction contributions",
+        "causal_interpretation": false,
+        "features": [
+          "timestamp",
+          "action",
+          "result",
+          "destination_port",
+          "bytes_out"
+        ],
+        "global_importance": [
+          {
+            "feature": "result",
+            "mean_abs_contribution": 1.6560357809066772
+          },
+          {
+            "feature": "bytes_out",
+            "mean_abs_contribution": 1.6398459672927856
+          },
+          {
+            "feature": "destination_port",
+            "mean_abs_contribution": 0.8587261438369751
+          },
+          {
+            "feature": "action",
+            "mean_abs_contribution": 0.23504380881786346
+          },
+          {
+            "feature": "timestamp",
+            "mean_abs_contribution": 0.21482834219932556
+          }
+        ],
+        "local_explanations": [
+          {
+            "test_row_index": 0,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": -3.625359296798706
+              },
+              {
+                "feature": "destination_port",
+                "contribution": -3.2973132133483887
+              },
+              {
+                "feature": "result",
+                "contribution": 0.7660442590713501
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.2538679838180542
+              },
+              {
+                "feature": "action",
+                "contribution": -0.24829259514808655
+              }
+            ]
+          },
+          {
+            "test_row_index": 1,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.0842862129211426
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3345754146575928
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 1.1106584072113037
+              },
+              {
+                "feature": "action",
+                "contribution": 0.6559480428695679
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.21389149129390717
+              }
+            ]
+          },
+          {
+            "test_row_index": 2,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7700035572052002
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2865718603134155
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.2658173143863678
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.15074710547924042
+              },
+              {
+                "feature": "action",
+                "contribution": 0.14502355456352234
+              }
+            ]
+          },
+          {
+            "test_row_index": 3,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7784993648529053
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2890589237213135
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.2449599653482437
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.19897978007793427
+              },
+              {
+                "feature": "action",
+                "contribution": 0.04981603845953941
+              }
+            ]
+          },
+          {
+            "test_row_index": 4,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 3.8113150596618652
+              },
+              {
+                "feature": "result",
+                "contribution": 1.328600525856018
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 0.4299183189868927
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.16666987538337708
+              },
+              {
+                "feature": "action",
+                "contribution": -0.14758896827697754
+              }
+            ]
+          },
+          {
+            "test_row_index": 5,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 3.6511495113372803
+              },
+              {
+                "feature": "result",
+                "contribution": 1.370401382446289
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 1.351457118988037
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.2712206244468689
+              },
+              {
+                "feature": "action",
+                "contribution": -0.10961819440126419
+              }
+            ]
+          },
+          {
+            "test_row_index": 6,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.291936159133911
+              },
+              {
+                "feature": "result",
+                "contribution": 1.305456280708313
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.6572403311729431
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.31141939759254456
+              },
+              {
+                "feature": "action",
+                "contribution": -0.18274317681789398
+              }
+            ]
+          },
+          {
+            "test_row_index": 7,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.1289970874786377
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2848408222198486
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.22128918766975403
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.11239594221115112
+              },
+              {
+                "feature": "action",
+                "contribution": -0.057040490210056305
+              }
+            ]
+          },
+          {
+            "test_row_index": 8,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.472429037094116
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3056946992874146
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.6526743173599243
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.21442465484142303
+              },
+              {
+                "feature": "action",
+                "contribution": -0.18274317681789398
+              }
+            ]
+          },
+          {
+            "test_row_index": 9,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7626047134399414
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2896475791931152
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.301724910736084
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.2617971897125244
+              },
+              {
+                "feature": "action",
+                "contribution": 0.1503010392189026
+              }
+            ]
+          },
+          {
+            "test_row_index": 10,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": -2.3889684677124023
+              },
+              {
+                "feature": "result",
+                "contribution": 1.002648115158081
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.5421545505523682
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.3688594698905945
+              },
+              {
+                "feature": "action",
+                "contribution": -0.04776206612586975
+              }
+            ]
+          },
+          {
+            "test_row_index": 11,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.046952962875366
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3344932794570923
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 1.1083489656448364
+              },
+              {
+                "feature": "action",
+                "contribution": 0.6546476483345032
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.213393896818161
+              }
+            ]
+          },
+          {
+            "test_row_index": 12,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 1.2196131944656372
+              },
+              {
+                "feature": "result",
+                "contribution": 1.208080768585205
+              },
+              {
+                "feature": "action",
+                "contribution": 0.9322472214698792
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.14418688416481018
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 0.056115806102752686
+              }
+            ]
+          },
+          {
+            "test_row_index": 13,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 4.175118446350098
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2588286399841309
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": -0.4163317382335663
+              },
+              {
+                "feature": "action",
+                "contribution": -0.1670997142791748
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.12659667432308197
+              }
+            ]
+          },
+          {
+            "test_row_index": 14,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 3.741123676300049
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 1.5148353576660156
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3691571950912476
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.14703711867332458
+              },
+              {
+                "feature": "action",
+                "contribution": -0.08160889893770218
+              }
+            ]
+          },
+          {
+            "test_row_index": 15,
+            "contributions": [
+              {
+                "feature": "result",
+                "contribution": 1.2185055017471313
+              },
+              {
+                "feature": "action",
+                "contribution": 0.7312018275260925
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 0.6719907522201538
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.6014750003814697
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.33202701807022095
+              }
+            ]
+          },
+          {
+            "test_row_index": 16,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7184913158416748
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2917543649673462
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.6443824172019958
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.21256165206432343
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0641038790345192
+              }
+            ]
+          },
+          {
+            "test_row_index": 17,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7476528882980347
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2862752676010132
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.26984235644340515
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.19677001237869263
+              },
+              {
+                "feature": "action",
+                "contribution": 0.14534810185432434
+              }
+            ]
+          },
+          {
+            "test_row_index": 18,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.5090105533599854
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2628388404846191
+              },
+              {
+                "feature": "action",
+                "contribution": 0.436215877532959
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.3041979968547821
+              },
+              {
+                "feature": "destination_port",
+                "contribution": -0.06097996234893799
+              }
+            ]
+          },
+          {
+            "test_row_index": 19,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.8587132692337036
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2720876932144165
+              },
+              {
+                "feature": "destination_port",
+                "contribution": -0.19556285440921783
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.11725365370512009
+              },
+              {
+                "feature": "action",
+                "contribution": -0.008917649276554585
+              }
+            ]
+          },
+          {
+            "test_row_index": 20,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.674511194229126
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2848483324050903
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.40003886818885803
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.2853931188583374
+              },
+              {
+                "feature": "action",
+                "contribution": 0.14942939579486847
+              }
+            ]
+          },
+          {
+            "test_row_index": 21,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 3.6444766521453857
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3700042963027954
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 1.3411489725112915
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.33746129274368286
+              },
+              {
+                "feature": "action",
+                "contribution": -0.11266383528709412
+              }
+            ]
+          },
+          {
+            "test_row_index": 22,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7466365098953247
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2878649234771729
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.21229641139507294
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.12088820338249207
+              },
+              {
+                "feature": "action",
+                "contribution": 0.05320552736520767
+              }
+            ]
+          },
+          {
+            "test_row_index": 23,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.4444211721420288
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2628052234649658
+              },
+              {
+                "feature": "action",
+                "contribution": 0.48078101873397827
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.08229820430278778
+              },
+              {
+                "feature": "destination_port",
+                "contribution": -0.052503034472465515
+              }
+            ]
+          },
+          {
+            "test_row_index": 24,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.8961527347564697
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2879374027252197
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.18860980868339539
+              },
+              {
+                "feature": "action",
+                "contribution": 0.05487705394625664
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.0006093042902648449
+              }
+            ]
+          }
+        ],
+        "records_explained": 20096,
+        "local_records_saved": 25,
+        "bias_contribution_available": true,
+        "representation": "shared_semantic_action_vocabulary"
+      }
+    },
+    "L1": {
+      "metrics": {
+        "model": "XGBoost",
+        "records": 20096,
+        "accuracy": 0.9853702229299363,
+        "precision": 0.9852370540894245,
+        "recall": 0.9853702229299363,
+        "f1": 0.9850049367446276,
+        "macro_f1": 0.9556156739543449,
+        "weighted_f1": 0.9850049367446276,
+        "balanced_accuracy": 0.9342183267837428,
+        "false_positive_rate": 0.0025310883679982394,
+        "roc_auc": 0.9927785024563683,
+        "pr_auc": 0.9690290446810358,
+        "confusion_matrix": [
+          [
+            1674,
+            248
+          ],
+          [
+            46,
+            18128
+          ]
+        ],
+        "classes": [
+          "attack",
+          "normal"
+        ],
+        "per_class": [
+          {
+            "class": "attack",
+            "precision": 0.9732558139534884,
+            "recall": 0.8709677419354839,
+            "f1": 0.9192751235584844,
+            "support": 1922
+          },
+          {
+            "class": "normal",
+            "precision": 0.9865041358293426,
+            "recall": 0.9974689116320018,
+            "f1": 0.9919562243502053,
+            "support": 18174
+          }
+        ],
+        "class_distribution": {
+          "train": {
+            "attack": 7169,
+            "normal": 72735
+          },
+          "test": {
+            "attack": 1922,
+            "normal": 18174
+          }
+        },
+        "split": "explicit episode-aware train/test frames",
+        "excluded_features": [
+          "actor_id",
+          "attack_label",
+          "attack_type",
+          "destination_ip",
+          "episode_id",
+          "event_id",
+          "ground_truth",
+          "is_attack",
+          "label",
+          "label_state",
+          "malicious",
+          "scenario",
+          "source_ip",
+          "target"
+        ],
+        "features": [
+          "timestamp",
+          "action",
+          "result",
+          "destination_port",
+          "bytes_out"
+        ],
+        "feature_importance": [
+          {
+            "feature": "result",
+            "importance": 0.8317780494689941
+          },
+          {
+            "feature": "bytes_out",
+            "importance": 0.12551848590373993
+          },
+          {
+            "feature": "destination_port",
+            "importance": 0.020052654668688774
+          },
+          {
+            "feature": "action",
+            "importance": 0.018746264278888702
+          },
+          {
+            "feature": "timestamp",
+            "importance": 0.003904458601027727
+          }
+        ],
+        "representation": "shared_semantic_action_vocabulary",
+        "unknown_categories": {
+          "action": 0,
+          "result": 0
+        }
+      },
+      "explanation": {
+        "method": "XGBoost TreeSHAP prediction contributions",
+        "causal_interpretation": false,
+        "features": [
+          "timestamp",
+          "action",
+          "result",
+          "destination_port",
+          "bytes_out"
+        ],
+        "global_importance": [
+          {
+            "feature": "result",
+            "mean_abs_contribution": 1.6560357809066772
+          },
+          {
+            "feature": "bytes_out",
+            "mean_abs_contribution": 1.6398459672927856
+          },
+          {
+            "feature": "destination_port",
+            "mean_abs_contribution": 0.8587261438369751
+          },
+          {
+            "feature": "action",
+            "mean_abs_contribution": 0.23504380881786346
+          },
+          {
+            "feature": "timestamp",
+            "mean_abs_contribution": 0.21482834219932556
+          }
+        ],
+        "local_explanations": [
+          {
+            "test_row_index": 0,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": -3.625359296798706
+              },
+              {
+                "feature": "destination_port",
+                "contribution": -3.2973132133483887
+              },
+              {
+                "feature": "result",
+                "contribution": 0.7660442590713501
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.2538679838180542
+              },
+              {
+                "feature": "action",
+                "contribution": -0.24829259514808655
+              }
+            ]
+          },
+          {
+            "test_row_index": 1,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.0842862129211426
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3345754146575928
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 1.1106584072113037
+              },
+              {
+                "feature": "action",
+                "contribution": 0.6559480428695679
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.21389149129390717
+              }
+            ]
+          },
+          {
+            "test_row_index": 2,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7700035572052002
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2865718603134155
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.2658173143863678
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.15074710547924042
+              },
+              {
+                "feature": "action",
+                "contribution": 0.14502355456352234
+              }
+            ]
+          },
+          {
+            "test_row_index": 3,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7784993648529053
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2890589237213135
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.2449599653482437
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.19897978007793427
+              },
+              {
+                "feature": "action",
+                "contribution": 0.04981603845953941
+              }
+            ]
+          },
+          {
+            "test_row_index": 4,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 3.8113150596618652
+              },
+              {
+                "feature": "result",
+                "contribution": 1.328600525856018
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 0.4299183189868927
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.16666987538337708
+              },
+              {
+                "feature": "action",
+                "contribution": -0.14758896827697754
+              }
+            ]
+          },
+          {
+            "test_row_index": 5,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 3.6511495113372803
+              },
+              {
+                "feature": "result",
+                "contribution": 1.370401382446289
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 1.351457118988037
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.2712206244468689
+              },
+              {
+                "feature": "action",
+                "contribution": -0.10961819440126419
+              }
+            ]
+          },
+          {
+            "test_row_index": 6,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.291936159133911
+              },
+              {
+                "feature": "result",
+                "contribution": 1.305456280708313
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.6572403311729431
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.31141939759254456
+              },
+              {
+                "feature": "action",
+                "contribution": -0.18274317681789398
+              }
+            ]
+          },
+          {
+            "test_row_index": 7,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.1289970874786377
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2848408222198486
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.22128918766975403
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.11239594221115112
+              },
+              {
+                "feature": "action",
+                "contribution": -0.057040490210056305
+              }
+            ]
+          },
+          {
+            "test_row_index": 8,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.472429037094116
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3056946992874146
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.6526743173599243
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.21442465484142303
+              },
+              {
+                "feature": "action",
+                "contribution": -0.18274317681789398
+              }
+            ]
+          },
+          {
+            "test_row_index": 9,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7626047134399414
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2896475791931152
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.301724910736084
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.2617971897125244
+              },
+              {
+                "feature": "action",
+                "contribution": 0.1503010392189026
+              }
+            ]
+          },
+          {
+            "test_row_index": 10,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": -2.3889684677124023
+              },
+              {
+                "feature": "result",
+                "contribution": 1.002648115158081
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.5421545505523682
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.3688594698905945
+              },
+              {
+                "feature": "action",
+                "contribution": -0.04776206612586975
+              }
+            ]
+          },
+          {
+            "test_row_index": 11,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.046952962875366
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3344932794570923
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 1.1083489656448364
+              },
+              {
+                "feature": "action",
+                "contribution": 0.6546476483345032
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.213393896818161
+              }
+            ]
+          },
+          {
+            "test_row_index": 12,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 1.2196131944656372
+              },
+              {
+                "feature": "result",
+                "contribution": 1.208080768585205
+              },
+              {
+                "feature": "action",
+                "contribution": 0.9322472214698792
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.14418688416481018
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 0.056115806102752686
+              }
+            ]
+          },
+          {
+            "test_row_index": 13,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 4.175118446350098
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2588286399841309
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": -0.4163317382335663
+              },
+              {
+                "feature": "action",
+                "contribution": -0.1670997142791748
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.12659667432308197
+              }
+            ]
+          },
+          {
+            "test_row_index": 14,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 3.741123676300049
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 1.5148353576660156
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3691571950912476
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.14703711867332458
+              },
+              {
+                "feature": "action",
+                "contribution": -0.08160889893770218
+              }
+            ]
+          },
+          {
+            "test_row_index": 15,
+            "contributions": [
+              {
+                "feature": "result",
+                "contribution": 1.2185055017471313
+              },
+              {
+                "feature": "action",
+                "contribution": 0.7312018275260925
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 0.6719907522201538
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.6014750003814697
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.33202701807022095
+              }
+            ]
+          },
+          {
+            "test_row_index": 16,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7184913158416748
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2917543649673462
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.6443824172019958
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.21256165206432343
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0641038790345192
+              }
+            ]
+          },
+          {
+            "test_row_index": 17,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7476528882980347
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2862752676010132
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.26984235644340515
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.19677001237869263
+              },
+              {
+                "feature": "action",
+                "contribution": 0.14534810185432434
+              }
+            ]
+          },
+          {
+            "test_row_index": 18,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.5090105533599854
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2628388404846191
+              },
+              {
+                "feature": "action",
+                "contribution": 0.436215877532959
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.3041979968547821
+              },
+              {
+                "feature": "destination_port",
+                "contribution": -0.06097996234893799
+              }
+            ]
+          },
+          {
+            "test_row_index": 19,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.8587132692337036
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2720876932144165
+              },
+              {
+                "feature": "destination_port",
+                "contribution": -0.19556285440921783
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.11725365370512009
+              },
+              {
+                "feature": "action",
+                "contribution": -0.008917649276554585
+              }
+            ]
+          },
+          {
+            "test_row_index": 20,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.674511194229126
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2848483324050903
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.40003886818885803
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.2853931188583374
+              },
+              {
+                "feature": "action",
+                "contribution": 0.14942939579486847
+              }
+            ]
+          },
+          {
+            "test_row_index": 21,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 3.6444766521453857
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3700042963027954
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 1.3411489725112915
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.33746129274368286
+              },
+              {
+                "feature": "action",
+                "contribution": -0.11266383528709412
+              }
+            ]
+          },
+          {
+            "test_row_index": 22,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7466365098953247
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2878649234771729
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.21229641139507294
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.12088820338249207
+              },
+              {
+                "feature": "action",
+                "contribution": 0.05320552736520767
+              }
+            ]
+          },
+          {
+            "test_row_index": 23,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.4444211721420288
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2628052234649658
+              },
+              {
+                "feature": "action",
+                "contribution": 0.48078101873397827
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.08229820430278778
+              },
+              {
+                "feature": "destination_port",
+                "contribution": -0.052503034472465515
+              }
+            ]
+          },
+          {
+            "test_row_index": 24,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.8961527347564697
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2879374027252197
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.18860980868339539
+              },
+              {
+                "feature": "action",
+                "contribution": 0.05487705394625664
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.0006093042902648449
+              }
+            ]
+          }
+        ],
+        "records_explained": 20096,
+        "local_records_saved": 25,
+        "bias_contribution_available": true,
+        "representation": "shared_semantic_action_vocabulary"
+      }
+    },
+    "L2": {
+      "metrics": {
+        "model": "XGBoost",
+        "records": 20096,
+        "accuracy": 0.9788017515923567,
+        "precision": 0.9783246783619856,
+        "recall": 0.9788017515923567,
+        "f1": 0.9782445412503409,
+        "macro_f1": 0.9355285861633522,
+        "weighted_f1": 0.9782445412503409,
+        "balanced_accuracy": 0.91406976175614,
+        "false_positive_rate": 0.0058875316386046,
+        "roc_auc": 0.9899447553290788,
+        "pr_auc": 0.9565548654139799,
+        "confusion_matrix": [
+          [
+            1603,
+            319
+          ],
+          [
+            107,
+            18067
+          ]
+        ],
+        "classes": [
+          "attack",
+          "normal"
+        ],
+        "per_class": [
+          {
+            "class": "attack",
+            "precision": 0.9374269005847953,
+            "recall": 0.8340270551508845,
+            "f1": 0.8827092511013216,
+            "support": 1922
+          },
+          {
+            "class": "normal",
+            "precision": 0.9826498422712934,
+            "recall": 0.9941124683613954,
+            "f1": 0.988347921225383,
+            "support": 18174
+          }
+        ],
+        "class_distribution": {
+          "train": {
+            "attack": 7169,
+            "normal": 72735
+          },
+          "test": {
+            "attack": 1922,
+            "normal": 18174
+          }
+        },
+        "split": "explicit episode-aware train/test frames",
+        "excluded_features": [
+          "actor_id",
+          "attack_label",
+          "attack_type",
+          "destination_ip",
+          "episode_id",
+          "event_id",
+          "ground_truth",
+          "is_attack",
+          "label",
+          "label_state",
+          "malicious",
+          "scenario",
+          "source_ip",
+          "target"
+        ],
+        "features": [
+          "timestamp",
+          "action",
+          "result",
+          "destination_port",
+          "bytes_out"
+        ],
+        "feature_importance": [
+          {
+            "feature": "result",
+            "importance": 0.8538339734077454
+          },
+          {
+            "feature": "bytes_out",
+            "importance": 0.12620435655117035
+          },
+          {
+            "feature": "destination_port",
+            "importance": 0.016880108043551445
+          },
+          {
+            "feature": "timestamp",
+            "importance": 0.0030816367361694574
+          },
+          {
+            "feature": "action",
+            "importance": 0.0
+          }
+        ],
+        "representation": "shared_semantic_action_vocabulary",
+        "unknown_categories": {
+          "action": 0,
+          "result": 0
+        }
+      },
+      "explanation": {
+        "method": "XGBoost TreeSHAP prediction contributions",
+        "causal_interpretation": false,
+        "features": [
+          "timestamp",
+          "action",
+          "result",
+          "destination_port",
+          "bytes_out"
+        ],
+        "global_importance": [
+          {
+            "feature": "bytes_out",
+            "mean_abs_contribution": 1.7200415134429932
+          },
+          {
+            "feature": "result",
+            "mean_abs_contribution": 1.6781896352767944
+          },
+          {
+            "feature": "destination_port",
+            "mean_abs_contribution": 0.8429524898529053
+          },
+          {
+            "feature": "timestamp",
+            "mean_abs_contribution": 0.11342412233352661
+          },
+          {
+            "feature": "action",
+            "mean_abs_contribution": 0.0
+          }
+        ],
+        "local_explanations": [
+          {
+            "test_row_index": 0,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": -3.714162588119507
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": -2.595494508743286
+              },
+              {
+                "feature": "result",
+                "contribution": 0.7617315649986267
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.0702977403998375
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 1,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.4123802185058594
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3245104551315308
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 1.2761805057525635
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.04132283851504326
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 2,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.77798593044281
+              },
+              {
+                "feature": "result",
+                "contribution": 1.284730076789856
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.07106371223926544
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.010892678052186966
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 3,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.737062692642212
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2858445644378662
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.1824108362197876
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.08277752995491028
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 4,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 3.7627406120300293
+              },
+              {
+                "feature": "result",
+                "contribution": 1.331809401512146
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 0.5425512194633484
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.07313984632492065
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 5,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 3.607253074645996
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 1.406646966934204
+              },
+              {
+                "feature": "result",
+                "contribution": 1.369702935218811
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.030850226059556007
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 6,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.2377769947052
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3268519639968872
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 1.310416340827942
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.13330331444740295
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 7,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.1685218811035156
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2788398265838623
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.19770804047584534
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.11206082254648209
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 8,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.451228141784668
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3270642757415771
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 1.3231807947158813
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.08029338717460632
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 9,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7808866500854492
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2846381664276123
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.16602124273777008
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.06695501506328583
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 10,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": -2.3096799850463867
+              },
+              {
+                "feature": "result",
+                "contribution": 1.005944013595581
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.34382912516593933
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.10451101511716843
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 11,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.27598237991333
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3245105743408203
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 1.2934848070144653
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.0347345806658268
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 12,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 1.4670240879058838
+              },
+              {
+                "feature": "result",
+                "contribution": 1.1923500299453735
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 0.16257940232753754
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.06559833884239197
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 13,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 4.19484281539917
+              },
+              {
+                "feature": "result",
+                "contribution": 1.265204906463623
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": -0.3376103639602661
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.1311088353395462
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 14,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 3.5628774166107178
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3678679466247559
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 1.338683009147644
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.3360622227191925
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 15,
+            "contributions": [
+              {
+                "feature": "result",
+                "contribution": 1.2246657609939575
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 0.8032763600349426
+              },
+              {
+                "feature": "destination_port",
+                "contribution": -0.34022510051727295
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.08128608763217926
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 16,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7178293466567993
+              },
+              {
+                "feature": "result",
+                "contribution": 1.286872148513794
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.5228946805000305
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.08334089070558548
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 17,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7811200618743896
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2845643758773804
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.07071560621261597
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.013512877747416496
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 18,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7893387079238892
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2723172903060913
+              },
+              {
+                "feature": "destination_port",
+                "contribution": -0.4648079574108124
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.1397230178117752
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 19,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.8626964092254639
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2783405780792236
+              },
+              {
+                "feature": "destination_port",
+                "contribution": -0.354685515165329
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.08591517060995102
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 20,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7520418167114258
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2833642959594727
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.11933140456676483
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.08588756620883942
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 21,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 3.603083848953247
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3685177564620972
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 1.3597509860992432
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.008495445363223553
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 22,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.599532127380371
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2832618951797485
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.07125892490148544
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.05519361421465874
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 23,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7150323390960693
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2719565629959106
+              },
+              {
+                "feature": "destination_port",
+                "contribution": -0.3822035789489746
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.1941443234682083
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 24,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.9157824516296387
+              },
+              {
+                "feature": "result",
+                "contribution": 1.281773567199707
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.23813141882419586
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.0736941248178482
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          }
+        ],
+        "records_explained": 20096,
+        "local_records_saved": 25,
+        "bias_contribution_available": true,
+        "representation": "shared_semantic_action_vocabulary"
+      }
+    },
+    "L3": {
+      "metrics": {
+        "model": "XGBoost",
+        "records": 20096,
+        "accuracy": 0.9781050955414012,
+        "precision": 0.9775878860943327,
+        "recall": 0.9781050955414012,
+        "f1": 0.9775353543819724,
+        "macro_f1": 0.9334428147484551,
+        "weighted_f1": 0.9775353543819724,
+        "balanced_accuracy": 0.9122887930259543,
+        "false_positive_rate": 0.006327720919995598,
+        "roc_auc": 0.9900382268433698,
+        "pr_auc": 0.9563316819471988,
+        "confusion_matrix": [
+          [
+            1597,
+            325
+          ],
+          [
+            115,
+            18059
+          ]
+        ],
+        "classes": [
+          "attack",
+          "normal"
+        ],
+        "per_class": [
+          {
+            "class": "attack",
+            "precision": 0.9328271028037384,
+            "recall": 0.8309053069719042,
+            "f1": 0.8789212988442487,
+            "support": 1922
+          },
+          {
+            "class": "normal",
+            "precision": 0.9823215839860748,
+            "recall": 0.9936722790800044,
+            "f1": 0.9879643306526615,
+            "support": 18174
+          }
+        ],
+        "class_distribution": {
+          "train": {
+            "attack": 7169,
+            "normal": 72735
+          },
+          "test": {
+            "attack": 1922,
+            "normal": 18174
+          }
+        },
+        "split": "explicit episode-aware train/test frames",
+        "excluded_features": [
+          "actor_id",
+          "attack_label",
+          "attack_type",
+          "destination_ip",
+          "episode_id",
+          "event_id",
+          "ground_truth",
+          "is_attack",
+          "label",
+          "label_state",
+          "malicious",
+          "scenario",
+          "source_ip",
+          "target"
+        ],
+        "features": [
+          "timestamp",
+          "action",
+          "result",
+          "destination_port",
+          "bytes_out"
+        ],
+        "feature_importance": [
+          {
+            "feature": "result",
+            "importance": 0.8534675240516663
+          },
+          {
+            "feature": "bytes_out",
+            "importance": 0.1254560500383377
+          },
+          {
+            "feature": "destination_port",
+            "importance": 0.018018493428826332
+          },
+          {
+            "feature": "timestamp",
+            "importance": 0.0030579359736293554
+          },
+          {
+            "feature": "action",
+            "importance": 0.0
+          }
+        ],
+        "representation": "shared_semantic_action_vocabulary",
+        "unknown_categories": {
+          "action": 0,
+          "result": 0
+        }
+      },
+      "explanation": {
+        "method": "XGBoost TreeSHAP prediction contributions",
+        "causal_interpretation": false,
+        "features": [
+          "timestamp",
+          "action",
+          "result",
+          "destination_port",
+          "bytes_out"
+        ],
+        "global_importance": [
+          {
+            "feature": "bytes_out",
+            "mean_abs_contribution": 1.7204173803329468
+          },
+          {
+            "feature": "result",
+            "mean_abs_contribution": 1.681393027305603
+          },
+          {
+            "feature": "destination_port",
+            "mean_abs_contribution": 0.832714319229126
+          },
+          {
+            "feature": "timestamp",
+            "mean_abs_contribution": 0.11460394412279129
+          },
+          {
+            "feature": "action",
+            "mean_abs_contribution": 0.0
+          }
+        ],
+        "local_explanations": [
+          {
+            "test_row_index": 0,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": -3.6348462104797363
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": -2.570988416671753
+              },
+              {
+                "feature": "result",
+                "contribution": 0.7626146674156189
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.04992559552192688
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 1,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.359517812728882
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3243601322174072
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 1.184967041015625
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.036965809762477875
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 2,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.8294250965118408
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2847768068313599
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.10275738686323166
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.010373672470450401
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 3,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7914230823516846
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2860873937606812
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.22333724796772003
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.1250900775194168
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 4,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 3.854419469833374
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3320156335830688
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 0.5535540580749512
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.07624397426843643
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 5,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 3.6723923683166504
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 1.4060128927230835
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3699098825454712
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.043649252504110336
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 6,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.304795742034912
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3269132375717163
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 1.247532606124878
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.09578962624073029
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 7,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.174262523651123
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2780836820602417
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.2036711722612381
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.08695542812347412
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 8,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.417048454284668
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3271557092666626
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 1.2533681392669678
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.06669332087039948
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 9,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.8268417119979858
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2846837043762207
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.17257975041866302
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.11700987070798874
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 10,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": -2.3520188331604004
+              },
+              {
+                "feature": "result",
+                "contribution": 1.0065125226974487
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.3517010509967804
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.23099255561828613
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 11,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.290130376815796
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3242802619934082
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 1.2058095932006836
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.0341690331697464
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 12,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 1.3531498908996582
+              },
+              {
+                "feature": "result",
+                "contribution": 1.1911146640777588
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.10374779254198074
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 0.06886528432369232
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 13,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 4.26801872253418
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2654474973678589
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": -0.36322835087776184
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.16019204258918762
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 14,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 3.623767614364624
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 1.4232181310653687
+              },
+              {
+                "feature": "result",
+                "contribution": 1.368217945098877
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.21680204570293427
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 15,
+            "contributions": [
+              {
+                "feature": "result",
+                "contribution": 1.224662184715271
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 0.8018611073493958
+              },
+              {
+                "feature": "destination_port",
+                "contribution": -0.2897644340991974
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.10197873413562775
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 16,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7331302165985107
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2868435382843018
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.4751049280166626
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.14080896973609924
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 17,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.829161524772644
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2846132516860962
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.10243795812129974
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.009627050720155239
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 18,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.8084814548492432
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2722969055175781
+              },
+              {
+                "feature": "destination_port",
+                "contribution": -0.47743695974349976
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.09859450161457062
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 19,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.9285777807235718
+              },
+              {
+                "feature": "result",
+                "contribution": 1.278778076171875
+              },
+              {
+                "feature": "destination_port",
+                "contribution": -0.3155904710292816
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.09709770977497101
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 20,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.8011647462844849
+              },
+              {
+                "feature": "result",
+                "contribution": 1.283221960067749
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.11849875003099442
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.11140649765729904
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 21,
+            "contributions": [
+              {
+                "feature": "destination_port",
+                "contribution": 3.6677026748657227
+              },
+              {
+                "feature": "result",
+                "contribution": 1.3684191703796387
+              },
+              {
+                "feature": "bytes_out",
+                "contribution": 1.3379203081130981
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.07586674392223358
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 22,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7189170122146606
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2833890914916992
+              },
+              {
+                "feature": "timestamp",
+                "contribution": 0.08404216170310974
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.06436658650636673
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 23,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 1.7399662733078003
+              },
+              {
+                "feature": "result",
+                "contribution": 1.272260069847107
+              },
+              {
+                "feature": "destination_port",
+                "contribution": -0.3687831163406372
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.05525095388293266
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          },
+          {
+            "test_row_index": 24,
+            "contributions": [
+              {
+                "feature": "bytes_out",
+                "contribution": 2.0497851371765137
+              },
+              {
+                "feature": "result",
+                "contribution": 1.2821674346923828
+              },
+              {
+                "feature": "timestamp",
+                "contribution": -0.3491564393043518
+              },
+              {
+                "feature": "destination_port",
+                "contribution": 0.07789680361747742
+              },
+              {
+                "feature": "action",
+                "contribution": 0.0
+              }
+            ]
+          }
+        ],
+        "records_explained": 20096,
+        "local_records_saved": 25,
+        "bias_contribution_available": true,
+        "representation": "shared_semantic_action_vocabulary"
+      }
+    }
+  }
+}

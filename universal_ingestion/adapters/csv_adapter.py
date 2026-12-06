@@ -12,7 +12,7 @@ class CSVAdapter:
     """
 
     @staticmethod
-    def read_file(file_path: str, strict: bool = True) -> list[NormalizedLog]:
+    def read_file(file_path: str, strict: bool = True, field_mapping: dict[str, str] | None = None) -> list[NormalizedLog]:
         CSVAdapter.LAST_ERRORS = []
         path = Path(file_path)
 
@@ -22,14 +22,20 @@ class CSVAdapter:
         logs = []
 
         with path.open("r", encoding="utf-8-sig", newline="") as file:
-            reader = csv.DictReader(file)
+            sample = file.read(8192)
+            file.seek(0)
+            try:
+                dialect = csv.Sniffer().sniff(sample, delimiters=",;\t|")
+            except csv.Error:
+                dialect = csv.excel
+            reader = csv.DictReader(file, dialect=dialect)
 
             if not reader.fieldnames:
                 return []
 
             for row_number, row in enumerate(reader, start=2):
                 try:
-                    logs.append(CSVAdapter.normalize_record(row))
+                    logs.append(CSVAdapter.normalize_record(row, field_mapping=field_mapping))
                 except (ValueError, TypeError, json.JSONDecodeError) as exc:
                     if not strict:
                         CSVAdapter.LAST_ERRORS.append(f"row {row_number}: {exc}")
@@ -41,7 +47,7 @@ class CSVAdapter:
         return logs
 
     @staticmethod
-    def normalize_record(record: dict[str, Any]) -> NormalizedLog:
+    def normalize_record(record: dict[str, Any], field_mapping: dict[str, str] | None = None) -> NormalizedLog:
         def get_value(*names: str, default: str = "") -> str:
             for name in names:
                 value = record.get(name)
@@ -50,7 +56,7 @@ class CSVAdapter:
             return default
 
         # The canonical mapper handles both the original and handoff schemas.
-        return NormalizedLog.from_mapping(record, source_format="csv")
+        return NormalizedLog.from_mapping(record, source_format="csv", field_mapping=field_mapping)
 
         resource_details = record.get("resource_details", {})
 

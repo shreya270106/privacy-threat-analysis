@@ -1,0 +1,30 @@
+{
+  "dataset": "data/DEVELOPER_HANDOFF/privacy_tradeoff_100000.csv",
+  "seed": 42,
+  "excluded_features": [
+    "actor_id",
+    "attack_label",
+    "attack_type",
+    "destination_ip",
+    "episode_id",
+    "event_id",
+    "ground_truth",
+    "is_attack",
+    "label",
+    "label_state",
+    "malicious",
+    "scenario",
+    "source_ip",
+    "target"
+  ],
+  "split": {
+    "method": "GroupShuffleSplit",
+    "group": "episode_id",
+    "test_size": 0.2,
+    "train_records": 79904,
+    "test_records": 20096,
+    "episode_overlap_count": 0
+  },
+  "representation": "shared_semantic_action_vocabulary",
+  "method": "XGBoost TreeSHAP prediction contributions"
+}

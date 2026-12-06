@@ -1,0 +1,331 @@
+{
+  "dataset": "data/DEVELOPER_HANDOFF/privacy_tradeoff_100000.csv",
+  "records": 100000,
+  "model": "XGBoost",
+  "training_function": "threat_engine.ml.evaluate_xgboost",
+  "prediction_function": "XGBClassifier.predict/predict_proba inside evaluate_xgboost",
+  "target": "label",
+  "rule_based_detector_used": false,
+  "seed": 42,
+  "protocol": {
+    "split_method": "GroupShuffleSplit",
+    "group": "episode_id",
+    "test_size": 0.2,
+    "train_records": 79904,
+    "test_records": 20096,
+    "train_episode_count": 73689,
+    "test_episode_count": 18423,
+    "episode_overlap_count": 0,
+    "same_split_indices_for_all_levels": true,
+    "label_excluded_from_features": true,
+    "base_excluded_features": [
+      "episode_id",
+      "event_id",
+      "label",
+      "scenario"
+    ],
+    "privacy_excluded_features": [
+      "actor_id",
+      "destination_ip",
+      "episode_id",
+      "event_id",
+      "label",
+      "scenario",
+      "source_ip"
+    ]
+  },
+  "levels": {
+    "L0": {
+      "model": "XGBoost",
+      "records": 20096,
+      "accuracy": 0.9853702229299363,
+      "precision": 0.9852370540894245,
+      "recall": 0.9853702229299363,
+      "f1": 0.9850049367446276,
+      "false_positive_rate": 0.0025310883679982394,
+      "roc_auc": 0.9927785024563685,
+      "pr_auc": 0.9990837282174604,
+      "confusion_matrix": [
+        [
+          1674,
+          248
+        ],
+        [
+          46,
+          18128
+        ]
+      ],
+      "classes": [
+        "attack",
+        "normal"
+      ],
+      "split": "explicit episode-aware train/test frames",
+      "excluded_features": [
+        "actor_id",
+        "destination_ip",
+        "episode_id",
+        "event_id",
+        "label",
+        "scenario",
+        "source_ip"
+      ],
+      "features": [
+        "timestamp",
+        "action",
+        "result",
+        "destination_port",
+        "bytes_out"
+      ],
+      "feature_importance": [
+        {
+          "feature": "result",
+          "importance": 0.8317780494689941
+        },
+        {
+          "feature": "bytes_out",
+          "importance": 0.12551848590373993
+        },
+        {
+          "feature": "destination_port",
+          "importance": 0.020052654668688774
+        },
+        {
+          "feature": "action",
+          "importance": 0.018746264278888702
+        },
+        {
+          "feature": "timestamp",
+          "importance": 0.003904458601027727
+        }
+      ],
+      "representation": "shared_semantic_action_vocabulary",
+      "unknown_categories": {
+        "action": 0,
+        "result": 0
+      },
+      "attack_detection_rate": 0.8709677419354839,
+      "train_episode_count": 73689,
+      "test_episode_count": 18423,
+      "episode_overlap_count": 0
+    },
+    "L1": {
+      "model": "XGBoost",
+      "records": 20096,
+      "accuracy": 0.9853702229299363,
+      "precision": 0.9852370540894245,
+      "recall": 0.9853702229299363,
+      "f1": 0.9850049367446276,
+      "false_positive_rate": 0.0025310883679982394,
+      "roc_auc": 0.9927785024563685,
+      "pr_auc": 0.9990837282174604,
+      "confusion_matrix": [
+        [
+          1674,
+          248
+        ],
+        [
+          46,
+          18128
+        ]
+      ],
+      "classes": [
+        "attack",
+        "normal"
+      ],
+      "split": "explicit episode-aware train/test frames",
+      "excluded_features": [
+        "actor_id",
+        "destination_ip",
+        "episode_id",
+        "event_id",
+        "label",
+        "scenario",
+        "source_ip"
+      ],
+      "features": [
+        "timestamp",
+        "action",
+        "result",
+        "destination_port",
+        "bytes_out"
+      ],
+      "feature_importance": [
+        {
+          "feature": "result",
+          "importance": 0.8317780494689941
+        },
+        {
+          "feature": "bytes_out",
+          "importance": 0.12551848590373993
+        },
+        {
+          "feature": "destination_port",
+          "importance": 0.020052654668688774
+        },
+        {
+          "feature": "action",
+          "importance": 0.018746264278888702
+        },
+        {
+          "feature": "timestamp",
+          "importance": 0.003904458601027727
+        }
+      ],
+      "representation": "shared_semantic_action_vocabulary",
+      "unknown_categories": {
+        "action": 0,
+        "result": 0
+      },
+      "attack_detection_rate": 0.8709677419354839,
+      "train_episode_count": 73689,
+      "test_episode_count": 18423,
+      "episode_overlap_count": 0
+    },
+    "L2": {
+      "model": "XGBoost",
+      "records": 20096,
+      "accuracy": 0.9788017515923567,
+      "precision": 0.9783246783619856,
+      "recall": 0.9788017515923567,
+      "f1": 0.9782445412503409,
+      "false_positive_rate": 0.0058875316386046,
+      "roc_auc": 0.9899447553290788,
+      "pr_auc": 0.9987565911260933,
+      "confusion_matrix": [
+        [
+          1603,
+          319
+        ],
+        [
+          107,
+          18067
+        ]
+      ],
+      "classes": [
+        "attack",
+        "normal"
+      ],
+      "split": "explicit episode-aware train/test frames",
+      "excluded_features": [
+        "actor_id",
+        "destination_ip",
+        "episode_id",
+        "event_id",
+        "label",
+        "scenario",
+        "source_ip"
+      ],
+      "features": [
+        "timestamp",
+        "action",
+        "result",
+        "destination_port",
+        "bytes_out"
+      ],
+      "feature_importance": [
+        {
+          "feature": "result",
+          "importance": 0.8538339734077454
+        },
+        {
+          "feature": "bytes_out",
+          "importance": 0.12620435655117035
+        },
+        {
+          "feature": "destination_port",
+          "importance": 0.016880108043551445
+        },
+        {
+          "feature": "timestamp",
+          "importance": 0.0030816367361694574
+        },
+        {
+          "feature": "action",
+          "importance": 0.0
+        }
+      ],
+      "representation": "shared_semantic_action_vocabulary",
+      "unknown_categories": {
+        "action": 0,
+        "result": 0
+      },
+      "attack_detection_rate": 0.8340270551508845,
+      "train_episode_count": 73689,
+      "test_episode_count": 18423,
+      "episode_overlap_count": 0
+    },
+    "L3": {
+      "model": "XGBoost",
+      "records": 20096,
+      "accuracy": 0.9781050955414012,
+      "precision": 0.9775878860943327,
+      "recall": 0.9781050955414012,
+      "f1": 0.9775353543819724,
+      "false_positive_rate": 0.006327720919995598,
+      "roc_auc": 0.9900382268433698,
+      "pr_auc": 0.9987675525593003,
+      "confusion_matrix": [
+        [
+          1597,
+          325
+        ],
+        [
+          115,
+          18059
+        ]
+      ],
+      "classes": [
+        "attack",
+        "normal"
+      ],
+      "split": "explicit episode-aware train/test frames",
+      "excluded_features": [
+        "actor_id",
+        "destination_ip",
+        "episode_id",
+        "event_id",
+        "label",
+        "scenario",
+        "source_ip"
+      ],
+      "features": [
+        "timestamp",
+        "action",
+        "result",
+        "destination_port",
+        "bytes_out"
+      ],
+      "feature_importance": [
+        {
+          "feature": "result",
+          "importance": 0.8534675240516663
+        },
+        {
+          "feature": "bytes_out",
+          "importance": 0.1254560500383377
+        },
+        {
+          "feature": "destination_port",
+          "importance": 0.018018493428826332
+        },
+        {
+          "feature": "timestamp",
+          "importance": 0.0030579359736293554
+        },
+        {
+          "feature": "action",
+          "importance": 0.0
+        }
+      ],
+      "representation": "shared_semantic_action_vocabulary",
+      "unknown_categories": {
+        "action": 0,
+        "result": 0
+      },
+      "attack_detection_rate": 0.8309053069719042,
+      "train_episode_count": 73689,
+      "test_episode_count": 18423,
+      "episode_overlap_count": 0
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "datasets": [
+    "data/raw_logs.json",
+    "data/sample_logs.csv",
+    "data/sample_syslog.log",
+    "data/sample_logs.xml",
+    "data/security_events.csv",
+    "data/security_events.jsonl",
+    "data/security_events.log",
+    "data/security_events.xml",
+    "data/DEVELOPER_HANDOFF/privacy_tradeoff_100000.csv",
+    "data/DEVELOPER_HANDOFF/privacy_tradeoff_100000.jsonl"
+  ],
+  "detector": "rule_based",
+  "privacy_key_scope": "validation-only",
+  "ground_truth_used_as_detector_input": false
+}

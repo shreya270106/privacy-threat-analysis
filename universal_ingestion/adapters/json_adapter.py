@@ -12,7 +12,7 @@ class JSONAdapter:
     """
 
     @staticmethod
-    def read_file(file_path: str, strict: bool = True) -> list[NormalizedLog]:
+    def read_file(file_path: str, strict: bool = True, field_mapping: dict[str, str] | None = None) -> list[NormalizedLog]:
         JSONAdapter.LAST_ERRORS = []
         path = Path(file_path)
 
@@ -36,9 +36,13 @@ class JSONAdapter:
                 try:
                     data.append(json.loads(line))
                 except json.JSONDecodeError as exc:
-                    raise ValueError(
-                        f"Invalid JSON on line {line_number}: {exc}"
-                    ) from exc
+                    if strict:
+                        raise ValueError(
+                            f"Invalid JSON on line {line_number}: {exc}"
+                        ) from exc
+                    JSONAdapter.LAST_ERRORS.append(
+                        f"line {line_number}: invalid_json:{exc}"
+                    )
 
         if isinstance(data, dict):
             # Support a wrapper such as {"logs": [...]}.
@@ -51,10 +55,10 @@ class JSONAdapter:
             raise ValueError("JSON input must contain an object or a list of objects.")
 
         logs = []
-        errors = []
+        errors = list(getattr(JSONAdapter, "LAST_ERRORS", []))
         for index, record in enumerate(data, start=1):
             try:
-                logs.append(JSONAdapter.normalize_record(record))
+                logs.append(JSONAdapter.normalize_record(record, field_mapping=field_mapping))
             except (ValueError, TypeError) as exc:
                 if strict:
                     raise ValueError(f"Invalid JSON record {index}: {exc}") from exc
@@ -63,9 +67,9 @@ class JSONAdapter:
         return logs
 
     @staticmethod
-    def normalize_record(record: dict[str, Any]) -> NormalizedLog:
+    def normalize_record(record: dict[str, Any], field_mapping: dict[str, str] | None = None) -> NormalizedLog:
         if not isinstance(record, dict):
             raise ValueError("Each JSON log record must be an object.")
 
-        return NormalizedLog.from_mapping(record, source_format="json")
+        return NormalizedLog.from_mapping(record, source_format="json", field_mapping=field_mapping)
     LAST_ERRORS = []

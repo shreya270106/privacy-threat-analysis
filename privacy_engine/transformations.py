@@ -119,8 +119,14 @@ class PrivacyTransformer:
             return "SYSTEM_COMMAND"
 
         # Login/authentication
-        if "LOGIN" in action_upper:
+        if "LOGIN" in action_upper or action_upper in {"ACCOUNT_LOCKOUT", "REPEATED_LOGIN_FAILURES"}:
             return "AUTHENTICATION"
+
+        if action_upper in {"SENSITIVE_PATH_PROBE", "REPEATED_404_REQUESTS", "MULTIPLE_CONNECTION_ATTEMPTS"}:
+            return "WEB_RECONNAISSANCE"
+
+        if action_upper == "DATA_EXFILTRATION_ALERT":
+            return "SENSITIVE_RESOURCE_ACCESS"
 
         if "SUDO" in action_upper or "SU/" in action_upper:
             return "PRIVILEGED_ACCESS"
@@ -185,6 +191,12 @@ class PrivacyTransformer:
 
         if result in ["FAILED", "DENIED"]:
             return "UNSUCCESSFUL"
+
+        if result == "BLOCKED":
+            return "UNSUCCESSFUL"
+
+        if result == "DETECTED":
+            return "DETECTED"
 
         return "UNKNOWN_RESULT"
 

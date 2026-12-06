@@ -17,8 +17,8 @@ def _flatten(value, prefix=""):
         yield prefix, value
 
 
-QUASI_IDENTIFIER_FIELDS = ("actor", "source_ip", "timestamp", "action")
-ATTRIBUTE_FIELDS = ("actor", "source_ip", "timestamp", "action", "result", "attack_type", "resource_details")
+QUASI_IDENTIFIER_FIELDS = ("actor", "source_ip", "destination_ip", "timestamp", "action")
+ATTRIBUTE_FIELDS = ("actor", "source_ip", "destination_ip", "timestamp", "action", "result", "attack_type", "resource_details")
 
 
 def _missing(value):
@@ -46,10 +46,16 @@ def privacy_metrics(records, level="L0", k=3):
         return {"level": level, "records": 0, "identifier_exposure": 0, "suppression_rate": 0.0, "k_anonymity": {"k": k, "compliant": 0, "violations": 0}}
     sensitive_fields = sum(1 for record in records for key, _ in _flatten(record) if SENSITIVE.search(key))
     def exposed(record):
-        actor = str(record.get("actor", "")); ip = str(record.get("source_ip", ""))
-        actor_exposed = actor not in {"", "N/A", "USER", "[REDACTED]", "USER_***"} and not actor.startswith("USER_")
-        ip_exposed = ip not in {"", "N/A", "UNKNOWN_IP", "UNKNOWN_NETWORK", "[REDACTED]"} and not ip.startswith("IP_") and "*" not in ip and not ip.endswith("/16")
-        return actor_exposed or ip_exposed
+        for key, value in _flatten(record):
+            key_text = key.rsplit(".", 1)[-1].lower()
+            text = str(value)
+            if key_text in {"actor", "user", "username", "actor_id", "user_id"}:
+                if text not in {"", "N/A", "USER", "[REDACTED]", "USER_***"} and not text.startswith("USER_"):
+                    return True
+            if key_text in {"source_ip", "destination_ip", "src_ip", "dst_ip", "client_ip", "remote_addr"}:
+                if text not in {"", "N/A", "UNKNOWN_IP", "UNKNOWN_NETWORK", "[REDACTED]"} and not text.startswith("IP_") and "*" not in text and not text.endswith("/16"):
+                    return True
+        return False
     direct = sum(1 for record in records if exposed(record))
     kdiag = _equivalence_diagnostics(records, k)
     return {"level": level, "records": len(records), "direct_identifier_exposure_records": direct, "quasi_identifier_exposure_records": kdiag["violating_records"], "nested_sensitive_fields": sensitive_fields, "suppression_rate": sum(1 for r in records if "[REDACTED]" in str(r)) / len(records), "k_anonymity": kdiag, "guarantee": "empirical indicator; no formal differential-privacy guarantee"}
@@ -59,7 +65,7 @@ def information_loss(baseline, protected):
     """Empirical field-change rate; it is not an information-theoretic guarantee."""
     if not baseline:
         return 0.0
-    fields = ["actor", "source_ip", "timestamp", "action", "result", "attack_type", "resource_details"]
+    fields = ["actor", "source_ip", "destination_ip", "timestamp", "action", "result", "attack_type", "resource_details"]
     changes = sum(1 for left, right in zip(baseline, protected) for field in fields if left.get(field) != right.get(field))
     return changes / (len(baseline) * len(fields))
 

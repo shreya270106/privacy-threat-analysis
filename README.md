@@ -1,7 +1,5 @@
 # Privacy-Preserving Log Monitoring and Security-Privacy Tradeoff
 
-SIH 2026 Problem Statement 26156 — Universal Log Pre-processing Framework.
-
 This project ingests heterogeneous security logs, maps them to a canonical schema, produces four privacy levels, and evaluates an independent rule-based detector. An optional XGBoost module provides leakage-aware ML experiments on the supplied 100,000-record dataset.
 
 ## Architecture
@@ -34,16 +32,31 @@ py -3.12 -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-## Run
+## Run the application
 
 ```powershell
 streamlit run app.py
-python -m experiments.run_experiment
-python -m experiments.run_ml_experiment
-python -m threat_engine.threat_engine
 ```
 
-Generated experiment files are written under `output/experiments`, including `results.json`, `results.csv`, and `xgboost_results.json`; original input datasets are never overwritten. The validated ML run uses 100,000 records, seed 42, and an episode-aware 80/20 group split.
+The dashboard labels rule-based results separately from XGBoost results. L0 is explicitly unprotected and should not be used to expose confidential source data.
+
+## Reproduce the repaired validation runs
+
+Run these commands from the repository root after activating `.venv`:
+
+```powershell
+python -m experiments.project_validation
+python -m experiments.independent_csv_xgboost_evaluation
+python -m experiments.rule_based_100k_binary_evaluation
+```
+
+The commands write only to new repaired-output directories:
+
+- `output/experiments/repaired_project_audit/` — all supplied datasets, ingestion quality, privacy-level processing, rule-based metrics and detector diagnostics.
+- `output/experiments/repaired_csv_xgboost/` — independent XGBoost evaluation of the 100,000-record CSV using an episode-aware split. Ground-truth fields and identity features are excluded.
+- `output/experiments/repaired_rule_based_100k/` — binary and multiclass rule-based evaluation of the 100,000-record CSV.
+
+Existing `output/experiments/audit/` and earlier experiment directories are preserved. Original datasets are read-only inputs and are never overwritten.
 
 ## Tests
 
@@ -51,13 +64,36 @@ Generated experiment files are written under `output/experiments`, including `re
 python -m unittest discover -v
 ```
 
-The XGBoost experiment excludes `scenario`, `event_id`, and `episode_id` from model features and uses `episode_id` for group-aware splitting. Supplied datasets are simulated/developer-handoff data and do not establish real-world performance.
+The repaired test suite covers 47 tests at the time of this documentation update. Use the command above for the authoritative result on the current checkout.
+
+## Data flow and evaluation boundaries
+
+`ARCHITECTURE_AND_DATA_FLOW.md` documents the full raw-input → ingestion → canonical-schema → privacy → detection → evaluation path. `SCHEMA_MAPPING_DOCUMENTATION.md` documents aliases, explicit mappings, provenance, ambiguity handling and quality diagnostics. `EVALUATION_METHODOLOGY.md` defines the binary and multiclass denominators, unsupported-category treatment, episode-aware XGBoost protocol and leakage exclusions.
+
+Ground truth (`label`, `is_attack`, `attack_type`, `scenario`, `event_id`, and `episode_id`) is evaluation-only. The rule detector receives observable normalized event fields and reports detected, no-rule-match or insufficient-evidence outcomes. Generic attack labels remain generic; they are not relabeled as a supported specific category. Unknown explicit labels are retained as unknown attack ground truth rather than silently converted to benign.
+
+The project validation run currently covers the supplied 1,100-record JSON file, 2-record sample CSV, 2-record sample syslog, 2-record sample XML, the 3,000-record security-events CSV, 2,000-record security-events JSONL, 3,000-record security-events syslog, 3,000-record security-events XML, and both 100,000-record developer-handoff files. The exact counts and warnings are saved in `output/experiments/repaired_project_audit/compatibility_and_pipeline_results.json`.
+
+The 100,000-record ML run uses XGBoost only, seed 42, and an episode-aware 80/20 group split with zero episode overlap. It excludes target fields plus `actor_id`, `source_ip`, and `destination_ip` from the primary privacy-aware feature set. These supplied developer-handoff records are simulated/developer-handoff data and do not establish real-world performance.
 
 ## Limitations
 
 - XGBoost execution requires installation of XGBoost and is not silently replaced by another model.
 - Privacy metrics report exposure/generalization indicators and k-anonymity diagnostics; no differential-privacy guarantee is claimed.
 - Syslog parsing supports the common RFC 3164 and RFC 5424 forms represented by the supplied data, not every vendor-specific dialect.
+- Source-domain inference is conservative; records without defensible observable evidence remain `UNKNOWN` and are reported in diagnostics.
+- Generic or unknown attack categories cannot be evaluated as one of the supported specific detector classes. Binary detection and multiclass category metrics are therefore reported separately.
+
+## Remediation and investigation features
+
+The final remediation adds recursive sensitive-key sanitization at direct L1-L3 privacy API boundaries, fail-closed XGBoost feature-policy and schema validation, XML record diagnostics, explicit RFC3164 year handling, SHA-256 source manifests, source verification, event-level provenance, XGBoost-native TreeSHAP explanations, and observable-only inferred event timelines.
+
+```powershell
+python -m experiments.explainability_audit
+python -m experiments.public_dataset_compatibility
+```
+
+Explainability artifacts are written to `output/experiments/repaired_explainability/`. Public-dataset inspection artifacts are written to `output/experiments/public_dataset_compatibility/`. Public dataset evaluation remains pending until the datasets are obtained under their provider terms; no external results are fabricated.
 
 ## Research audit and corrected cross-level methodology
 

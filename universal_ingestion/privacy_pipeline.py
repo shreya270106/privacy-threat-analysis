@@ -29,10 +29,11 @@ class IngestionPrivacyPipeline:
         Ingest a file and generate all privacy levels.
         """
 
-        # Step 1: Ingest and normalize logs
-        normalized_logs = self.ingestion_engine.ingest(
-            file_path
-        )
+        normalized_logs = self.ingestion_engine.ingest(file_path)
+        return self.process_normalized(normalized_logs)
+
+    def process_normalized(self, normalized_logs):
+        """Apply all privacy levels to already-ingested normalized records."""
 
         print(
             f"Successfully ingested {len(normalized_logs)} records."

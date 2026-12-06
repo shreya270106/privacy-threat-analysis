@@ -33,7 +33,7 @@ class SyslogAdapter:
     RFC5424_PATTERN = re.compile(r"^<(?P<priority>\d+)>(?P<version>\d+)\s+(?P<timestamp>\S+)\s+(?P<host>\S+)\s+(?P<app>\S+)\s+(?P<proc>\S+)\s+(?P<msgid>\S+)\s+-\s+(?P<body>.*)$")
 
     @staticmethod
-    def read_file(file_path: str, strict: bool = True) -> list[NormalizedLog]:
+    def read_file(file_path: str, strict: bool = True, field_mapping: dict[str, str] | None = None, reference_year: int | None = None) -> list[NormalizedLog]:
         SyslogAdapter.LAST_ERRORS = []
         path = Path(file_path)
 
@@ -54,7 +54,7 @@ class SyslogAdapter:
 
                 try:
                     logs.append(
-                        SyslogAdapter.normalize_record(clean_line)
+                        SyslogAdapter.normalize_record(clean_line, field_mapping=field_mapping, reference_year=reference_year)
                     )
                 except (ValueError, OverflowError) as exc:
                     if not strict:
@@ -68,7 +68,7 @@ class SyslogAdapter:
         return logs
 
     @staticmethod
-    def normalize_record(line: str) -> NormalizedLog:
+    def normalize_record(line: str, field_mapping: dict[str, str] | None = None, reference_year: int | None = None) -> NormalizedLog:
         # Also handle BOM if the record is passed directly.
         line = line.strip().lstrip("\ufeff")
 
@@ -89,7 +89,10 @@ class SyslogAdapter:
                 "message": message,
                 "resource_details": pairs,
             }
-            return NormalizedLog.from_mapping(mapped, source_format="syslog")
+            normalized = NormalizedLog.from_mapping(mapped, source_format="syslog", field_mapping=field_mapping)
+            normalized.resource_details["original_timestamp"] = data["timestamp"]
+            normalized.provenance.setdefault("timestamp", "syslog.timestamp")
+            return normalized
 
         match = SyslogAdapter.SYSLOG_PATTERN.match(line)
 
@@ -101,12 +104,20 @@ class SyslogAdapter:
         data = match.groupdict()
 
         timestamp_text = data["timestamp"]
-        current_year = datetime.now(timezone.utc).year
-
-        parsed_timestamp = datetime.strptime(
-            f"{current_year} {timestamp_text}",
-            "%Y %b %d %H:%M:%S",
-        ).replace(tzinfo=timezone.utc)
+        if reference_year is not None and not isinstance(reference_year, int):
+            raise ValueError("reference_year must be an integer when provided")
+        timestamp_quality = []
+        if reference_year is None:
+            parsed_timestamp = "UNKNOWN_TIMESTAMP"
+            timestamp_quality.append("missing_year_timestamp:reference_year_required")
+        else:
+            try:
+                parsed_timestamp = datetime.strptime(
+                    f"{reference_year} {timestamp_text}",
+                    "%Y %b %d %H:%M:%S",
+                ).replace(tzinfo=timezone.utc).isoformat()
+            except ValueError as exc:
+                raise ValueError(f"invalid_syslog_timestamp:{timestamp_text}:{exc}") from exc
 
         message = data["message"]
         process = data["process"]
@@ -143,7 +154,7 @@ class SyslogAdapter:
         return NormalizedLog(
             event_id="",
             source_type="SYSLOG",
-            timestamp=parsed_timestamp.isoformat(),
+            timestamp=parsed_timestamp,
             actor=actor,
             source_ip=source_ip,
             action=action,
@@ -153,10 +164,18 @@ class SyslogAdapter:
                 "process_id": data["pid"],
                 "priority": int(data["priority"]),
                 "message": message,
+                "original_timestamp": timestamp_text,
             },
             result=result,
             is_attack=is_attack,
             attack_type=attack_type,
             raw_event=line,
+            source_format="syslog",
+            provenance={
+                "timestamp": "syslog.timestamp",
+                "source_type": "syslog.hostname",
+                "message": "syslog.message",
+            },
+            quality_issues=timestamp_quality,
         )
     LAST_ERRORS = []

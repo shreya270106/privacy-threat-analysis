@@ -1,0 +1,20 @@
+{
+  "dataset": "data/DEVELOPER_HANDOFF/privacy_tradeoff_100000.csv",
+  "detector": "rule_based",
+  "privacy_levels": [
+    "L0",
+    "L1",
+    "L2",
+    "L3"
+  ],
+  "binary_prediction_mapping": {
+    "NONE": "normal",
+    "non_NONE": "attack"
+  },
+  "ground_truth_mapping": {
+    "label=normal": "normal",
+    "label=attack": "attack"
+  },
+  "ground_truth_used_as_detector_input": false,
+  "preserved_multiclass_evaluation": true
+}
